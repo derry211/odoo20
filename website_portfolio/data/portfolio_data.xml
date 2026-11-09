@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portfolio_page" name="Portfolio — Derry Sabastian">
+        <t t-call="website.layout">
+            <div id="wrap" class="dp-site oe_structure" lang="id">
+
+                <!-- HERO -->
+                <header class="dp-hero dp-hero--photo" id="atas">
+                    <div class="dp-shell dp-hero__shell">
+                        <div class="dp-hero__inner">
+                            <div class="dp-hero__text">
+                                <p class="dp-eyebrow dp-reveal" data-dp-anim="left">
+                                    <span class="dp-dot" aria-hidden="true"/> ERP Functional Analyst
+                                    <span class="dp-eyebrow__sep" aria-hidden="true">/</span> Odoo
+                                    <span class="dp-eyebrow__sep" aria-hidden="true">/</span> SAP
+                                </p>
+
+                                <h1 class="dp-hero__name dp-reveal" data-dp-anim="left">
+                                    Derry<br/><span>Sabastian</span>
+                                </h1>
+
+                                <p class="dp-hero__lede dp-reveal" data-dp-anim="left">
+                                    Menjembatani proses bisnis di lapangan dengan sistem ERP yang rapi:
+                                    analisis kebutuhan, konfigurasi Odoo, integrasi SAP, dan pendampingan
+                                    sampai sistem benar-benar dipakai orang.
+                                </p>
+
+                                <a class="dp-hero__link dp-reveal" data-dp-anim="left" href="#pengalaman">
+                                    Lihat pengalaman <span aria-hidden="true">→</span>
+                                </a>
+
+                                <p class="dp-hero__meta dp-reveal" data-dp-anim="left">
+                                    <span>Kota Bekasi, Jawa Barat</span>
+                                    <span class="dp-hero__meta-sep" aria-hidden="true">·</span>
+                                    <span>IT Digital Analyst di CPP Group</span>
+                                </p>
+                            </div>
+
+                            <figure class="dp-hero__portrait dp-reveal" data-dp-anim="right" style="--dp-delay: 180ms">
+                                <div class="dp-hero__portrait-inner">
+                                    <img src="/website_portfolio/static/img/derry-cutout.webp"
+                                         alt="Derry Sabastian" width="1160" height="1857"/>
+                                </div>
+                            </figure>
+                        </div>
+
+                        <a class="dp-hero__cue" href="#tentang" aria-label="Gulir ke bagian tentang">
+                            <span class="dp-hero__cue-line" aria-hidden="true"></span>
+                            <span>Gulir</span>
+                        </a>
+                    </div>
+                </header>
+
+                <!-- TENTANG -->
+                <section class="dp-section dp-section--paper" id="tentang" aria-labelledby="dp-tentang-title">
+                    <div class="dp-shell">
+                        <div class="dp-section__head dp-reveal" data-dp-anim="up">
+                            <span class="dp-kicker">Tentang</span>
+                            <h2 class="dp-h2" id="dp-tentang-title">
+                                Latar akuntansi, cara kerja sistem,
+                                dan kebiasaan membangun sendiri.
+                            </h2>
+                        </div>
+
+                        <div class="dp-about">
+                            <figure class="dp-about__portrait dp-reveal" data-dp-anim="left">
+                                <div class="dp-about__frame">
+                                    <img src="/website_portfolio/static/img/derry-about.webp"
+                                         alt="Foto Derry Sabastian" loading="lazy" width="1013" height="1800"/>
+                                </div>
+                                <figcaption>
+                                    <strong>Derry Sabastian</strong>
+                                    <span>ERP &amp; Odoo Functional Analyst</span>
+                                </figcaption>
+                            </figure>
+
+                            <div class="dp-about__body dp-reveal" data-dp-anim="right">
+                                <p class="dp-lead">
+                                    Saya spesialis fungsional IT dengan latar akuntansi dan
+                                    komputerisasi akuntansi. Saat ini saya bekerja di CPP Group,
+                                    menganalisis kebutuhan bisnis dan mengembangkan sistem Odoo
+                                    untuk merapikan alur kerja perusahaan.
+                                </p>
+                                <p>
+                                    Pengalaman saya mencakup kustomisasi modul Odoo: memperbaiki bug,
+                                    membangun addon baru, hingga menyiapkan staging server untuk
+                                    pengujian. Saya terbiasa berdiri di antara tim operasional,
+                                    developer, dan manajemen, menerjemahkan keluhan di lapangan
+                                    menjadi solusi sistem yang bisa diuji.
+                                </p>
+                                <p>
+                                    Di sisi teknis saya memakai SQL, Python, dan Power BI untuk
+                                    membaca data serta menyusun laporan. Di sisi proses saya menyusun
+                                    BRD, FSD, peta integrasi, dan flowchart agar semua pihak berbicara
+                                    dengan bahasa yang sama.
+                                </p>
+
+                                <dl class="dp-stats">
+                                    <div>
+                                        <dt><span data-dp-count="5">5</span>+</dt>
+                                        <dd>tahun di ERP &amp; sistem bisnis</dd>
+                                    </div>
+                                    <div>
+                                        <dt><span data-dp-count="6">6</span></dt>
+                                        <dd>perusahaan dan tim yang dilalui</dd>
+                                    </div>
+                                    <div>
+                                        <dt><span data-dp-count="2">2</span></dt>
+                                        <dd>implementasi Odoo end-to-end</dd>
+                                    </div>
+                                    <div>
+                                        <dt><span data-dp-count="11">11</span></dt>
+                                        <dd>modul Odoo yang ditangani</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KUTIPAN / PARALLAX -->
+                <section class="dp-quote" aria-label="Prinsip kerja">
+                    <div class="dp-shell dp-quote__inner">
+                        <p class="dp-quote__text dp-reveal" data-dp-anim="up">
+                            Sebelum sistemnya diubah,
+                            cara orang bekerja di lapangan dipahami lebih dulu.
+                        </p>
+                        <p class="dp-quote__meta dp-reveal" data-dp-anim="up">
+                            Prinsip kerja, dari go-live WMS di dua plant
+                        </p>
+                    </div>
+                </section>
+
+                <!-- KEAHLIAN -->
+                <section class="dp-section dp-section--paper dp-section--bordered" id="keahlian" aria-labelledby="dp-keahlian-title">
+                    <div class="dp-shell">
+                        <div class="dp-section__head dp-reveal" data-dp-anim="up">
+                            <span class="dp-kicker">Keahlian</span>
+                            <h2 class="dp-h2" id="dp-keahlian-title">
+                                Dari requirement sampai sistem berjalan.
+                            </h2>
+                            <p class="dp-section__intro">
+                                Empat kelompok kerja yang saya pegang sehari-hari, dari menggali
+                                kebutuhan sampai menjaga sistem tetap sehat setelah go-live.
+                            </p>
+                        </div>
+
+                        <ol class="dp-cap">
+                            <li class="dp-cap__item dp-reveal" data-dp-anim="up">
+                                <span class="dp-cap__num">01</span>
+                                <div class="dp-cap__content">
+                                    <h3>Analisis fungsional</h3>
+                                    <p>Menerjemahkan kebutuhan pengguna menjadi konfigurasi, dokumen, dan alur yang bisa diuji bersama.</p>
+                                    <ul class="dp-tags">
+                                        <li>BRD &amp; FSD</li>
+                                        <li>Process mapping</li>
+                                        <li>SIT &amp; UAT</li>
+                                        <li>User training</li>
+                                        <li>Documentation</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="dp-cap__item dp-reveal" data-dp-anim="up">
+                                <span class="dp-cap__num">02</span>
+                                <div class="dp-cap__content">
+                                    <h3>ERP &amp; integrasi</h3>
+                                    <p>Menyelaraskan Odoo dengan SAP dan proses operasional harian, termasuk gudang dan manufaktur.</p>
+                                    <ul class="dp-tags">
+                                        <li>Odoo configuration</li>
+                                        <li>SAP integration</li>
+                                        <li>Master data</li>
+                                        <li>WMS</li>
+                                        <li>Manufacturing</li>
+                                        <li>Goods movement</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="dp-cap__item dp-reveal" data-dp-anim="up">
+                                <span class="dp-cap__num">03</span>
+                                <div class="dp-cap__content">
+                                    <h3>Data &amp; pelaporan</h3>
+                                    <p>Mengolah data transaksi menjadi laporan dan dashboard yang dipakai untuk mengambil keputusan.</p>
+                                    <ul class="dp-tags">
+                                        <li>SQL</li>
+                                        <li>Python</li>
+                                        <li>Power BI</li>
+                                        <li>Looker Studio</li>
+                                        <li>Data cleansing</li>
+                                        <li>Dashboard</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="dp-cap__item dp-reveal" data-dp-anim="up">
+                                <span class="dp-cap__num">04</span>
+                                <div class="dp-cap__content">
+                                    <h3>Teknis &amp; operasional</h3>
+                                    <p>Merawat sistem setelah go-live: kustomisasi, migrasi, backup, dan troubleshooting harian.</p>
+                                    <ul class="dp-tags">
+                                        <li>Odoo.sh</li>
+                                        <li>Git</li>
+                                        <li>PostgreSQL</li>
+                                        <li>Server backup</li>
+                                        <li>Bug fixing</li>
+                                        <li>Staging</li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ol>
+
+                        <div class="dp-toolbelt dp-reveal" data-dp-anim="up">
+                            <span class="dp-toolbelt__label">Perangkat</span>
+                            <ul>
+                                <li>Odoo</li>
+                                <li>SAP</li>
+                                <li>SQL</li>
+                                <li>Python</li>
+                                <li>Power BI</li>
+                                <li>Looker Studio</li>
+                                <li>PostgreSQL</li>
+                                <li>Git</li>
+                                <li>Odoo.sh</li>
+                                <li>Excel</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PENGALAMAN -->
+                <section class="dp-section dp-section--dark" id="pengalaman" aria-labelledby="dp-pengalaman-title">
+                    <div class="dp-shell">
+                        <div class="dp-section__head dp-reveal" data-dp-anim="up">
+                            <span class="dp-kicker">Pengalaman</span>
+                            <h2 class="dp-h2" id="dp-pengalaman-title">
+                                Jejak kerja di sistem dan operasional.
+                            </h2>
+                        </div>
+
+                        <ol class="dp-timeline">
+                            <li class="dp-tl dp-reveal" data-dp-anim="up">
+                                <div class="dp-tl__meta">
+                                    <span class="dp-tl__period">Jul 2025 — sekarang</span>
+                                    <span class="dp-tl__place">Jakarta Selatan</span>
+                                    <span class="dp-tl__now">Saat ini</span>
+                                </div>
+                                <div class="dp-tl__body">
+                                    <h3>IT Digital Analyst</h3>
+                                    <p class="dp-tl__org">PT Central Proteina Prima, Tbk</p>
+                                    <ul class="dp-bullets">
+                                        <li>Menganalisis kebutuhan bisnis dan menerjemahkannya menjadi konfigurasi Odoo serta solusi fungsional.</li>
+                                        <li>Menangani proyek integrasi SAP: sinkronisasi master data dan data transaksi.</li>
+                                        <li>Menyusun pemetaan data dan menyelaraskan proses antara Odoo dan SAP.</li>
+                                    </ul>
+                                    <details class="dp-more">
+                                        <summary>Detail peran</summary>
+                                        <ul class="dp-bullets">
+                                            <li>Merancang dan mendokumentasikan alur proses bisnis: Sales, WMS, Manufacturing, Goods Movement.</li>
+                                            <li>Menyiapkan dokumen BRD, FSD, integration mapping, dan flowchart.</li>
+                                            <li>Menjaga stabilitas sistem, akurasi data, dan efisiensi operasional.</li>
+                                        </ul>
+                                    </details>
+                                </div>
+                            </li>
+
+                            <li class="dp-tl dp-reveal" data-dp-anim="up">
+                                <div class="dp-tl__meta">
+                                    <span class="dp-tl__period">Nov 2024 — Jul 2025</span>
+                                    <span class="dp-tl__place">Jakarta</span>
+                                </div>
+                                <div class="dp-tl__body">
+                                    <h3>ERP Business Process</h3>
+                                    <p class="dp-tl__org">Awandaya Group</p>
+                                    <ul class="dp-bullets">
+                                        <li>Menganalisis kebutuhan pengguna dan memetakan proses bisnis ke dalam program ERP perusahaan (Odoo).</li>
+                                        <li>Memimpin pengembangan dan pemeliharaan ERP, termasuk supervisi developer.</li>
+                                        <li>Menguji fitur yang dikembangkan serta menyiapkan test case: SIT, UAT, dan regresi.</li>
+                                    </ul>
+                                    <details class="dp-more">
+                                        <summary>Detail peran</summary>
+                                        <ul class="dp-bullets">
+                                            <li>Membuat panduan prosedur dan work instruction untuk fitur ERP yang dipakai perusahaan.</li>
+                                            <li>Memantau pertanyaan dan kendala pengguna, lalu menindaklanjuti perbaikan proses.</li>
+                                            <li>Melakukan coaching pengguna agar sistem dipakai secara konsisten.</li>
+                                        </ul>
+                                    </details>
+                                </div>
+                            </li>
+
+                            <li class="dp-tl dp-reveal" data-dp-anim="up">
+                                <div class="dp-tl__meta">
+                                    <span class="dp-tl__period">Jun 2023 — Nov 2024</span>
+                                    <span class="dp-tl__place">Jakarta Selatan</span>
+                                </div>
+                                <div class="dp-tl__body">
+                                    <h3>IP System Improvement Supervisor</h3>
+                                    <p class="dp-tl__org">PT Lion Super Indo</p>
+                                    <ul class="dp-bullets">
+                                        <li>Menjaga akurasi master data SAP untuk Indirect Procurement.</li>
+                                        <li>Menangani tiket pengguna melalui sistem berbasis Odoo dan memastikan penyelesaian sesuai SLA.</li>
+                                        <li>Mengembangkan laporan dan dashboard dari data SAP untuk monitoring dan evaluasi kinerja.</li>
+                                    </ul>
+                                    <details class="dp-more">
+                                        <summary>Detail peran</summary>
+                                        <ul class="dp-bullets">
+                                            <li>Memantau alur permintaan pengguna di Odoo agar selaras dengan kebutuhan bisnis.</li>
+                                            <li>Melakukan analisis isu dan koordinasi lintas tim hingga tuntas.</li>
+                                        </ul>
+                                    </details>
+                                </div>
+                            </li>
+
+                            <li class="dp-tl dp-reveal" data-dp-anim="up">
+                                <div class="dp-tl__meta">
+                                    <span class="dp-tl__period">Feb 2022 — Mei 2023</span>
+                                    <span class="dp-tl__place">Kota Bekasi</span>
+                                </div>
+                                <div class="dp-tl__body">
+                                    <h3>Accounting and Information Systems</h3>
+                                    <p class="dp-tl__org">Javara Indonesia</p>
+                                    <ul class="dp-bullets">
+                                        <li>Memelihara, memperbaiki bug, dan mengustomisasi modul Odoo (GitHub, Odoo.sh, SQL, Python).</li>
+                                        <li>Mengelola backup dan recovery server serta database di Odoo.sh.</li>
+                                        <li>Membuat dashboard untuk analisis penjualan dan pergerakan stok.</li>
+                                    </ul>
+                                    <details class="dp-more">
+                                        <summary>Detail peran</summary>
+                                        <ul class="dp-bullets">
+                                            <li>Memproses data dari sistem Odoo menjadi laporan analitis untuk divisi lain.</li>
+                                            <li>Memeriksa transaksi harian dan menangani kendala yang dilaporkan pengguna.</li>
+                                            <li>Menguji aplikasi pasca migrasi server dan database, serta menyiapkan staging server.</li>
+                                        </ul>
+                                    </details>
+                                </div>
+                            </li>
+
+                            <li class="dp-tl dp-reveal" data-dp-anim="up">
+                                <div class="dp-tl__meta">
+                                    <span class="dp-tl__period">Feb 2021 — Jan 2022</span>
+                                    <span class="dp-tl__place">Kota Bekasi</span>
+                                </div>
+                                <div class="dp-tl__body">
+                                    <h3>ERP Functional Consultant</h3>
+                                    <p class="dp-tl__org">BISA Indonesia</p>
+                                    <ul class="dp-bullets">
+                                        <li>Mengintegrasikan dan mengotomatisasi proses Supply Chain Management dan Accounting.</li>
+                                        <li>Mengelola proyek implementasi Odoo untuk perusahaan klien.</li>
+                                        <li>Melakukan pengujian manual, SIT &amp; UAT, serta pelatihan pengguna.</li>
+                                    </ul>
+                                    <details class="dp-more">
+                                        <summary>Detail peran</summary>
+                                        <ul class="dp-bullets">
+                                            <li>Menganalisis dan mengimplementasikan kebutuhan sistem informasi akuntansi.</li>
+                                            <li>Modul yang ditangani: Accounting, Inventory, Manufacture, Sales, Purchase, HR, Expenses, Payroll, Time Attendance, Marketplace, POS.</li>
+                                        </ul>
+                                    </details>
+                                </div>
+                            </li>
+
+                            <li class="dp-tl dp-reveal" data-dp-anim="up">
+                                <div class="dp-tl__meta">
+                                    <span class="dp-tl__period">Mei 2017 — Jul 2017</span>
+                                    <span class="dp-tl__place">Bandung</span>
+                                </div>
+                                <div class="dp-tl__body">
+                                    <h3>Budgeting Internship</h3>
+                                    <p class="dp-tl__org">Telkom Indonesia</p>
+                                    <ul class="dp-bullets">
+                                        <li>Unit Planning and Controlling: menyusun dokumen implementasi anggaran untuk menetapkan rencana budget.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- PROYEK -->
+                <section class="dp-section dp-section--paper" id="proyek" aria-labelledby="dp-proyek-title">
+                    <div class="dp-shell">
+                        <div class="dp-section__head dp-reveal" data-dp-anim="up">
+                            <span class="dp-kicker">Proyek</span>
+                            <h2 class="dp-h2" id="dp-proyek-title">Implementasi yang bisa ditelusuri.</h2>
+                        </div>
+
+                        <ul class="dp-projects">
+                            <li class="dp-project dp-reveal" data-dp-anim="up">
+                                <div class="dp-project__lead">
+                                    <span class="dp-project__num">01</span>
+                                    <span class="dp-project__year">2026</span>
+                                </div>
+                                <div class="dp-project__body">
+                                    <h3>Integrasi SAP × Odoo WMS</h3>
+                                    <p class="dp-project__meta">PT Central Proteina Prima, Tbk · 2 plant</p>
+                                    <p>
+                                        Integrasi SAP dengan Odoo WMS untuk dokumen pengiriman, master data,
+                                        unit of measure, pergerakan stok, pallet, dan transaksi gudang.
+                                        Go-live di dua plant dalam satu bulan, termasuk penyesuaian proses
+                                        operasional yang tidak tertangani fitur standar.
+                                    </p>
+                                </div>
+                                <span class="dp-project__type">Integrasi</span>
+                            </li>
+
+                            <li class="dp-project dp-reveal" data-dp-anim="up">
+                                <div class="dp-project__lead">
+                                    <span class="dp-project__num">02</span>
+                                    <span class="dp-project__year">2021 — 2022</span>
+                                </div>
+                                <div class="dp-project__body">
+                                    <h3>Implementasi Odoo — PT Auto Sukses Perkasa</h3>
+                                    <p class="dp-project__meta">ERP Functional Consultant</p>
+                                    <p>
+                                        Deployment Odoo untuk proses bisnis klien, mulai dari analisis
+                                        kebutuhan, konfigurasi modul, pengujian, hingga pelatihan pengguna.
+                                    </p>
+                                </div>
+                                <span class="dp-project__type">Implementasi</span>
+                            </li>
+
+                            <li class="dp-project dp-reveal" data-dp-anim="up">
+                                <div class="dp-project__lead">
+                                    <span class="dp-project__num">03</span>
+                                    <span class="dp-project__year">2021 — 2022</span>
+                                </div>
+                                <div class="dp-project__body">
+                                    <h3>Implementasi Odoo — PT Mitra Asa Pratama</h3>
+                                    <p class="dp-project__meta">ERP Functional Consultant</p>
+                                    <p>
+                                        Pendampingan implementasi Odoo: pemetaan proses, penyesuaian
+                                        konfigurasi, dan UAT bersama tim klien.
+                                    </p>
+                                </div>
+                                <span class="dp-project__type">Implementasi</span>
+                            </li>
+
+                            <li class="dp-project dp-reveal" data-dp-anim="up">
+                                <div class="dp-project__lead">
+                                    <span class="dp-project__num">04</span>
+                                    <span class="dp-project__year">2017 — 2018</span>
+                                </div>
+                                <div class="dp-project__body">
+                                    <h3>Aplikasi web perhitungan laba rugi</h3>
+                                    <p class="dp-project__meta">Tugas akhir Diploma · Universitas Telkom</p>
+                                    <p>
+                                        Aplikasi berbasis web untuk menghitung laba rugi, menghubungkan
+                                        latar akuntansi dengan pemrograman.
+                                    </p>
+                                </div>
+                                <span class="dp-project__type">Tugas akhir</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- KREDENSIAL -->
+                <section class="dp-section dp-section--sand" id="kredensial" aria-labelledby="dp-kredensial-title">
+                    <div class="dp-shell">
+                        <div class="dp-section__head dp-reveal" data-dp-anim="up">
+                            <span class="dp-kicker">Kredensial</span>
+                            <h2 class="dp-h2" id="dp-kredensial-title">Pendidikan dan sertifikasi.</h2>
+                        </div>
+
+                        <div class="dp-cred">
+                            <div class="dp-cred__col dp-reveal" data-dp-anim="left">
+                                <h3 class="dp-cred__title">Pendidikan</h3>
+                                <ol class="dp-cred__list">
+                                    <li>
+                                        <div>
+                                            <strong>Universitas Telkom</strong>
+                                            <span>Sarjana Akuntansi</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div>
+                                            <strong>Universitas Telkom</strong>
+                                            <span>Diploma, Akuntansi &amp; Ilmu Komputer</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div>
+                                            <strong>Binar Academy</strong>
+                                            <span>Data Science — statistik, Python &amp; MySQL, data cleansing, deployment model</span>
+                                        </div>
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <div class="dp-cred__col dp-reveal" data-dp-anim="right">
+                                <h3 class="dp-cred__title">Sertifikasi</h3>
+                                <ol class="dp-cred__list">
+                                    <li>
+                                        <div>
+                                            <strong>Microsoft Certified: Data Analyst Associate</strong>
+                                            <span>Power BI · Microsoft · 2022</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div>
+                                            <strong>SQL (Basic) Certificate</strong>
+                                            <span>HackerRank · 2023</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div>
+                                            <strong>SAP01 — SAP Overview</strong>
+                                            <span>SAP · 2017</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div>
+                                            <strong>Data &amp; SQL — DQLab</strong>
+                                            <span>Exploratory Data Analysis with Python, Fundamental SQL, Introduction to Data Science with R, Python for Data Professional · 2022</span>
+                                        </div>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KONTAK -->
+                <section class="dp-section dp-contact" id="kontak" aria-labelledby="dp-kontak-title">
+                    <div class="dp-shell">
+                        <p class="dp-kicker dp-reveal" data-dp-anim="up">Kontak</p>
+                        <h2 class="dp-contact__title dp-reveal" data-dp-anim="up" id="dp-kontak-title">
+                            Punya proses yang<br/> perlu dirapikan?
+                        </h2>
+                        <p class="dp-contact__lede dp-reveal" data-dp-anim="up">
+                            Saya terbuka untuk diskusi seputar implementasi Odoo, integrasi SAP,
+                            dan perbaikan proses bisnis.
+                        </p>
+                        <a class="dp-contact__mail dp-reveal" data-dp-anim="up" href="mailto:derrysabastian@gmail.com">
+                            derrysabastian@gmail.com
+                        </a>
+                        <div class="dp-contact__row dp-reveal" data-dp-anim="up">
+                            <a href="https://www.linkedin.com/in/derrys211/" target="_blank" rel="noopener noreferrer">
+                                LinkedIn <span aria-hidden="true">↗</span>
+                            </a>
+                            <span>Kota Bekasi, Jawa Barat</span>
+                            <span>Indonesia</span>
+                        </div>
+                        <p class="dp-contact__note">
+                            Balasan biasanya dalam 1–2 hari kerja.
+                        </p>
+                    </div>
+                </section>
+
+                <footer class="dp-foot">
+                    <div class="dp-shell dp-foot__inner">
+                        <div class="dp-foot__brand">
+                            <strong>Derry Sabastian</strong>
+                            <span>ERP &amp; Odoo Functional Analyst · Kota Bekasi</span>
+                        </div>
+                        <div class="dp-foot__links">
+                            <a href="https://www.linkedin.com/in/derrys211/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a href="mailto:derrysabastian@gmail.com">Email</a>
+                            <a href="#atas">Kembali ke atas <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="portfolio_header" inherit_id="website.option_header_brand_logo" name="Portfolio: header brand">
+        <xpath expr="//*[@data-name='Navbar Logo']" position="inside">
+            <span t-if="request and request.httprequest.path in ('/portfolio', '/portfolio/')" class="dp-brand-text">Derry Sabastian</span>
+        </xpath>
+    </template>
+
+    <record id="portfolio_page_record" model="website.page">
+        <field name="name">Portfolio</field>
+        <field name="url">/portfolio</field>
+        <field name="view_id" ref="portfolio_page"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="website_meta_title">Derry Sabastian — ERP &amp; Odoo Functional Analyst</field>
+        <field name="website_meta_description">Portofolio Derry Sabastian: analisis fungsional, konfigurasi Odoo, integrasi SAP, dan implementasi ERP untuk operasional gudang, manufaktur, dan penjualan.</field>
+    </record>
+
+
+</odoo>
