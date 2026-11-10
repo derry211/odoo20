@@ -64,23 +64,12 @@
                         </div>
 
                         <div class="dp-about">
-                            <figure class="dp-about__portrait dp-reveal" data-dp-anim="left">
-                                <div class="dp-about__frame">
-                                    <img src="/website_portfolio/static/img/derry-about.webp"
-                                         alt="Foto Derry Sabastian" loading="lazy" width="1013" height="1800"/>
-                                </div>
-                                <figcaption>
-                                    <strong>Derry Sabastian</strong>
-                                    <span>ERP &amp; Odoo Functional Analyst</span>
-                                </figcaption>
-                            </figure>
-
-                            <div class="dp-about__body dp-reveal" data-dp-anim="right">
+                            <div class="dp-about__body dp-reveal" data-dp-anim="up">
                                 <p class="dp-lead">
-                                    Saya spesialis fungsional IT dengan latar akuntansi dan
-                                    komputerisasi akuntansi. Saat ini saya bekerja di CPP Group,
-                                    menganalisis kebutuhan bisnis dan mengembangkan sistem Odoo
-                                    untuk merapikan alur kerja perusahaan.
+                                    Saya bekerja di sisi sistem: menerjemahkan proses bisnis menjadi
+                                    konfigurasi Odoo dan integrasi SAP yang dipakai sehari-hari.
+                                    Latar akuntansi membantu saya membaca dampak setiap perubahan
+                                    pada alur kerja, data, dan laporan.
                                 </p>
                                 <p>
                                     Pengalaman saya mencakup kustomisasi modul Odoo: memperbaiki bug,
@@ -119,6 +108,68 @@
                     </div>
                 </section>
 
+                <!-- SISTEM -->
+                <section class="dp-section dp-section--sand" id="sistem" aria-labelledby="dp-sistem-title">
+                    <div class="dp-shell">
+                        <div class="dp-section__head dp-reveal" data-dp-anim="up">
+                            <span class="dp-kicker">Sistem</span>
+                            <h2 class="dp-h2" id="dp-sistem-title">
+                                Odoo dan SAP, disambungkan di level proses.
+                            </h2>
+                            <p class="dp-section__intro">
+                                Bukan dua aplikasi yang berjalan berdampingan. Master data,
+                                dokumen, dan pergerakan stok harus tetap konsisten saat proses
+                                berpindah dari SAP ke Odoo.
+                            </p>
+                        </div>
+
+                        <div class="dp-sys">
+                            <article class="dp-sys__side dp-reveal" data-dp-anim="left">
+                                <header class="dp-sys__head">
+                                    <span class="dp-sys__tag">01</span>
+                                    <h3>Odoo</h3>
+                                    <p>Konfigurasi fungsional dan modul operasional</p>
+                                </header>
+                                <ul class="dp-sys__list">
+                                    <li><span>Accounting</span><span>Finance</span></li>
+                                    <li><span>Inventory &amp; WMS</span><span>Gudang</span></li>
+                                    <li><span>Manufacturing</span><span>Produksi</span></li>
+                                    <li><span>Sales &amp; Purchase</span><span>Transaksi</span></li>
+                                    <li><span>HR, Payroll, POS</span><span>Operasional</span></li>
+                                    <li><span>Odoo.sh &amp; PostgreSQL</span><span>Infrastruktur</span></li>
+                                </ul>
+                            </article>
+
+                            <div class="dp-sys__bridge" aria-hidden="true">
+                                <span class="dp-sys__line"/>
+                                <span class="dp-sys__sync">Sinkronisasi data</span>
+                                <span class="dp-sys__line"/>
+                            </div>
+
+                            <article class="dp-sys__side dp-reveal" data-dp-anim="right">
+                                <header class="dp-sys__head">
+                                    <span class="dp-sys__tag">02</span>
+                                    <h3>SAP</h3>
+                                    <p>Master data dan dokumen sumber</p>
+                                </header>
+                                <ul class="dp-sys__list">
+                                    <li><span>Master data</span><span>Item, vendor, site</span></li>
+                                    <li><span>Delivery documents</span><span>Pengiriman</span></li>
+                                    <li><span>Unit of measure</span><span>Satuan</span></li>
+                                    <li><span>Stock movement</span><span>Pergerakan stok</span></li>
+                                    <li><span>Pallet / package</span><span>Kemasan</span></li>
+                                    <li><span>Warehouse transaction</span><span>Gudang</span></li>
+                                </ul>
+                            </article>
+                        </div>
+
+                        <p class="dp-sys__note dp-reveal" data-dp-anim="up">
+                            Peran saya: memastikan pemetaan data, alur proses, dan konfigurasi
+                            di kedua sisi tetap konsisten, lalu menguji sampai go-live.
+                        </p>
+                    </div>
+                </section>
+
                 <!-- KUTIPAN / PARALLAX -->
                 <section class="dp-quote" aria-label="Prinsip kerja">
                     <div class="dp-shell dp-quote__inner">
@@ -150,20 +201,6 @@
                             <li class="dp-cap__item dp-reveal" data-dp-anim="up">
                                 <span class="dp-cap__num">01</span>
                                 <div class="dp-cap__content">
-                                    <h3>Analisis fungsional</h3>
-                                    <p>Menerjemahkan kebutuhan pengguna menjadi konfigurasi, dokumen, dan alur yang bisa diuji bersama.</p>
-                                    <ul class="dp-tags">
-                                        <li>BRD &amp; FSD</li>
-                                        <li>Process mapping</li>
-                                        <li>SIT &amp; UAT</li>
-                                        <li>User training</li>
-                                        <li>Documentation</li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="dp-cap__item dp-reveal" data-dp-anim="up">
-                                <span class="dp-cap__num">02</span>
-                                <div class="dp-cap__content">
                                     <h3>ERP &amp; integrasi</h3>
                                     <p>Menyelaraskan Odoo dengan SAP dan proses operasional harian, termasuk gudang dan manufaktur.</p>
                                     <ul class="dp-tags">
@@ -173,6 +210,20 @@
                                         <li>WMS</li>
                                         <li>Manufacturing</li>
                                         <li>Goods movement</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="dp-cap__item dp-reveal" data-dp-anim="up">
+                                <span class="dp-cap__num">02</span>
+                                <div class="dp-cap__content">
+                                    <h3>Analisis fungsional</h3>
+                                    <p>Menerjemahkan kebutuhan pengguna menjadi konfigurasi, dokumen, dan alur yang bisa diuji bersama.</p>
+                                    <ul class="dp-tags">
+                                        <li>BRD &amp; FSD</li>
+                                        <li>Process mapping</li>
+                                        <li>SIT &amp; UAT</li>
+                                        <li>User training</li>
+                                        <li>Documentation</li>
                                     </ul>
                                 </div>
                             </li>
@@ -560,12 +611,6 @@
 
             </div>
         </t>
-    </template>
-
-    <template id="portfolio_header" inherit_id="website.option_header_brand_logo" name="Portfolio: header brand">
-        <xpath expr="//*[@data-name='Navbar Logo']" position="inside">
-            <span t-if="request and request.httprequest.path in ('/portfolio', '/portfolio/')" class="dp-brand-text">Derry Sabastian</span>
-        </xpath>
     </template>
 
     <record id="portfolio_page_record" model="website.page">

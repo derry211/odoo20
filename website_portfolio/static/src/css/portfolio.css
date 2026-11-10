@@ -152,123 +152,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   Header integration
+   Default Odoo header, custom page footer
    -------------------------------------------------------------------------- */
 body.o_website_url_portfolio {
     background: #f4f1ea;
-}
-
-body.o_website_url_portfolio header#top,
-body.o_website_url_portfolio header#top nav.navbar {
-    background-color: #121513 !important;
-    border-bottom: 1px solid transparent;
-}
-
-body.o_website_url_portfolio header#top .navbar-brand > span[role='img'] {
-    display: none;
-}
-
-body.o_website_url_portfolio header#top .dp-brand-text {
-    display: inline-block;
-    font-family: 'DP Sans', 'Segoe UI', system-ui, sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: #f7f3ea;
-}
-
-body.o_website_url_portfolio header#top #top_menu > li > a,
-body.o_website_url_portfolio header#top .top_menu > li > a {
-    color: #c6ccc4;
-    font-size: 0.9rem;
-}
-
-body.o_website_url_portfolio header#top #top_menu > li > a:hover,
-body.o_website_url_portfolio header#top #top_menu > li > a:focus,
-body.o_website_url_portfolio header#top .top_menu > li > a:hover,
-body.o_website_url_portfolio header#top .top_menu > li > a:focus,
-body.o_website_url_portfolio header#top .top_menu .active > a {
-    color: #f08a5d;
-}
-
-body.o_website_url_portfolio header#top #top_menu > li > a.active {
-    color: #f08a5d;
-}
-
-body.o_website_url_portfolio header#top .dropdown-menu {
-    min-width: 12rem;
-    padding: 0.4rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 3px;
-    background-color: #171b18 !important;
-    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.85);
-}
-
-body.o_website_url_portfolio header#top .dropdown-item {
-    padding: 0.5rem 0.7rem;
-    border-radius: 2px;
-    font-size: 0.88rem;
-    color: #c6ccc4;
-}
-
-body.o_website_url_portfolio header#top .dropdown-item:hover,
-body.o_website_url_portfolio header#top .dropdown-item:focus {
-    background-color: rgba(240, 138, 93, 0.12);
-    color: #f08a5d;
-}
-
-body.o_website_url_portfolio header#top .dropdown-item.active,
-body.o_website_url_portfolio header#top .dropdown-item:active {
-    background-color: transparent;
-    color: #ece7dc;
-}
-
-body.o_website_url_portfolio header#top .o_header_searchbar,
-body.o_website_url_portfolio header#top .o_no_autohide_item,
-body.o_website_url_portfolio header#top .o_header_extra,
-body.o_website_url_portfolio header#top .btn_cta,
-body.o_website_url_portfolio header#top a[href^='tel:'] {
-    display: none !important;
-}
-
-body.o_website_url_portfolio header#top .navbar-toggler {
-    border-color: rgba(255, 255, 255, 0.25);
-}
-
-body.o_website_url_portfolio header#top .navbar-toggler-icon {
-    filter: invert(1) grayscale(1) brightness(1.6);
-}
-
-body.o_website_url_portfolio header#top .o_navbar_mobile,
-body.o_website_url_portfolio header#top .offcanvas {
-    background-color: #121513;
-    color: #ece7dc;
-}
-
-body.o_website_url_portfolio header#top .o_navbar_mobile a,
-body.o_website_url_portfolio header#top .o_navbar_mobile .nav-link {
-    color: #ece7dc;
-}
-
-body.o_website_url_portfolio header#top .o_navbar_mobile .accordion-collapse,
-body.o_website_url_portfolio header#top .o_navbar_mobile .list-group,
-body.o_website_url_portfolio header#top .o_navbar_mobile .list-group-item {
-    background-color: #121513 !important;
-    color: #c6ccc4;
-}
-
-body.o_website_url_portfolio header#top .o_navbar_mobile .accordion-button,
-body.o_website_url_portfolio header#top .o_navbar_mobile .accordion-button:not(.collapsed),
-body.o_website_url_portfolio header#top .o_navbar_mobile .accordion-button:focus {
-    background-color: #121513 !important;
-    color: #ece7dc !important;
-    box-shadow: none;
-}
-
-body.o_website_url_portfolio header#top .o_navbar_mobile .list-group-item-action:hover,
-body.o_website_url_portfolio header#top .o_navbar_mobile .list-group-item-action:focus {
-    background-color: rgba(240, 138, 93, 0.1) !important;
-    color: #f08a5d;
 }
 
 body.o_website_url_portfolio footer#bottom {
@@ -513,7 +400,7 @@ body.o_website_url_portfolio footer#bottom {
     align-items: center;
     min-height: clamp(360px, 52vh, 560px);
     overflow: hidden;
-    background: #101311 url('/website_portfolio/static/img/derry-quote.jpg') center / cover no-repeat;
+    background: #101311 url('/website_portfolio/static/img/derry-transition.webp') center / cover no-repeat;
     background-attachment: fixed;
     color: var(--dp-cream-bright);
 }
@@ -627,53 +514,8 @@ body.o_website_url_portfolio footer#bottom {
     align-items: start;
 }
 
-.dp-about__portrait {
-    max-width: 100%;
-}
-
-.dp-about__frame {
-    position: relative;
-    border: 1px solid var(--dp-line-strong);
-    padding: 0.55rem;
-    background: #efeade;
-}
-
-.dp-about__frame::after {
-    content: '';
-    position: absolute;
-    inset: auto -0.6rem -0.6rem auto;
-    width: 3rem;
-    height: 3rem;
-    border-right: 2px solid var(--dp-accent);
-    border-bottom: 2px solid var(--dp-accent);
-    pointer-events: none;
-}
-
-.dp-about__frame img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-}
-
-.dp-about__portrait figcaption {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    margin-top: 1.15rem;
-}
-
-.dp-about__portrait figcaption strong {
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-
-.dp-about__portrait figcaption span {
-    font-family: var(--dp-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--dp-muted);
+.dp-about__body {
+    grid-column: 2;
 }
 
 .dp-about__body p {
@@ -718,6 +560,116 @@ body.o_website_url_portfolio footer#bottom {
     margin-top: 0.5rem;
     font-size: 0.8rem;
     line-height: 1.45;
+    color: var(--dp-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Odoo × SAP system map
+   -------------------------------------------------------------------------- */
+.dp-sys {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+    align-items: stretch;
+    border-top: 1px solid var(--dp-line-strong);
+    border-bottom: 1px solid var(--dp-line-strong);
+}
+
+.dp-sys__side {
+    padding: 2rem 0;
+}
+
+.dp-sys__side:first-child {
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+}
+
+.dp-sys__side:last-child {
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+}
+
+.dp-sys__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.15rem 0.75rem;
+    align-items: baseline;
+    margin-bottom: 1.4rem;
+}
+
+.dp-sys__tag {
+    grid-row: 1 / span 2;
+    font-family: var(--dp-mono);
+    font-size: 0.62rem;
+    color: var(--dp-accent);
+    padding-top: 0.6rem;
+}
+
+.dp-sys__head h3 {
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--dp-ink);
+}
+
+.dp-sys__head p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--dp-muted);
+}
+
+.dp-sys__list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--dp-line);
+    font-size: 0.92rem;
+    color: var(--dp-ink);
+}
+
+.dp-sys__list li span:first-child {
+    font-weight: 500;
+}
+
+.dp-sys__list li span:last-child {
+    font-family: var(--dp-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: right;
+    color: var(--dp-muted);
+}
+
+.dp-sys__bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    border-left: 1px solid var(--dp-line);
+    border-right: 1px solid var(--dp-line);
+}
+
+.dp-sys__line {
+    flex: 1;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--dp-line-strong) 40%, var(--dp-line-strong) 60%, transparent);
+}
+
+.dp-sys__sync {
+    writing-mode: vertical-rl;
+    font-family: var(--dp-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dp-accent);
+}
+
+.dp-sys__note {
+    max-width: 68ch;
+    margin-top: 1.6rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
     color: var(--dp-muted);
 }
 
@@ -1291,6 +1243,7 @@ body.o_website_url_portfolio footer#bottom {
     .dp-hero__portrait {
         justify-self: start;
         width: min(100%, 420px);
+        margin: 0 0 -1.5rem;
     }
 
     .dp-section__head {
@@ -1306,8 +1259,8 @@ body.o_website_url_portfolio footer#bottom {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .dp-about__portrait {
-        max-width: 220px;
+    .dp-about__body {
+        grid-column: auto;
     }
 
     .dp-cap {
@@ -1320,6 +1273,42 @@ body.o_website_url_portfolio footer#bottom {
 }
 
 @media (max-width: 860px) {
+    .dp-sys {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dp-sys__side {
+        padding: 1.75rem 0;
+    }
+
+    .dp-sys__side:first-child {
+        padding-right: 0;
+    }
+
+    .dp-sys__side:last-child {
+        padding-left: 0;
+    }
+
+    .dp-sys__bridge {
+        flex-direction: row;
+        gap: 0.75rem;
+        padding: 1rem 0;
+        border-left: 0;
+        border-right: 0;
+        border-top: 1px solid var(--dp-line);
+        border-bottom: 1px solid var(--dp-line);
+    }
+
+    .dp-sys__line {
+        width: auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--dp-line-strong), transparent);
+    }
+
+    .dp-sys__sync {
+        writing-mode: horizontal-tb;
+    }
+
     .dp-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.5rem 1.25rem;

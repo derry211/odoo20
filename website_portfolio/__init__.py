@@ -2,6 +2,7 @@
 
 PORTFOLIO_SECTIONS = [
     ('Tentang', '/portfolio#tentang', 10),
+    ('Sistem', '/portfolio#sistem', 15),
     ('Keahlian', '/portfolio#keahlian', 20),
     ('Pengalaman', '/portfolio#pengalaman', 30),
     ('Proyek', '/portfolio#proyek', 40),
