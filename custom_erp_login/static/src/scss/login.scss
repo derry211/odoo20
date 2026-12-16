@@ -1,0 +1,186 @@
+:root {
+    --erp-ink: #172033;
+    --erp-muted: #68738a;
+    --erp-accent: #7654d6;
+}
+
+/* Odoo 20 login structure: main > .container > .o_database_list > .card-body. */
+body:has(.o_erp_login_brand) {
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #101a2c !important;
+}
+
+body:has(.o_erp_login_brand) main,
+body:has(.o_erp_login_brand) main > .container {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 !important;
+}
+
+body:has(.o_erp_login_brand) .o_database_list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 42%);
+    align-items: center;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100vh;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 5vw 0 7vw;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background:
+        linear-gradient(90deg, rgba(8, 19, 37, .78), rgba(8, 19, 37, .18)),
+        url('/custom_erp_login/static/src/img/warehouse-login.png') center / cover no-repeat !important;
+    box-shadow: none !important;
+}
+
+body:has(.o_erp_login_brand) .o_database_list > .card-body {
+    display: contents;
+    padding: 0 !important;
+}
+
+.o_erp_login_brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 680px;
+    min-height: 0;
+    color: #fff;
+    text-align: left;
+}
+
+.o_erp_brand-mark {
+    margin-bottom: 2.8rem;
+    color: #fff;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -.06em;
+}
+
+.o_erp_brand-mark span { color: #a98cf4; }
+
+.o_erp_brand-copy { margin: 0; }
+
+.o_erp_eyebrow {
+    margin: 0 0 .85rem;
+    color: #d2c8f8;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.o_erp_brand-copy h1 {
+    max-width: 620px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.4rem, 4.4vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -.055em;
+    line-height: 1.04;
+}
+
+.o_erp_subtitle {
+    max-width: 470px;
+    margin: 1.25rem 0 0;
+    color: rgba(245, 247, 255, .88);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.5;
+}
+
+.o_erp_subtitle strong { color: #fff; }
+
+.o_erp_features {
+    display: flex;
+    gap: .7rem;
+    margin-top: 2rem;
+}
+
+.o_erp_feature {
+    padding: .5rem .85rem;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, .9);
+    background: rgba(255, 255, 255, .1);
+}
+
+.o_erp_scroll-hint { margin: 2.5rem 0 0; color: rgba(255, 255, 255, .68); font-size: .82rem; }
+.o_erp_scroll-dot { display: inline-block; width: 7px; height: 7px; margin-right: .55rem; border-radius: 50%; background: #b69af8; }
+
+/* The native Odoo form becomes the right-hand card. */
+body:has(.o_erp_login_brand) form.o_erp_native_form {
+    position: relative;
+    z-index: 2;
+    display: block !important;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: 510px;
+    max-height: calc(100vh - 8vh);
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 4rem);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 25px;
+    color: var(--erp-ink);
+    background: rgba(255, 255, 255, .95);
+    box-shadow: 0 24px 75px rgba(3, 10, 25, .28);
+    text-align: left;
+}
+
+body:has(.o_erp_login_brand) form.o_erp_native_form .form-control {
+    min-height: 52px;
+    border: 1px solid #dce1ec;
+    border-radius: 12px;
+    color: var(--erp-ink);
+    background: #f8f9fc;
+    box-shadow: none;
+}
+
+body:has(.o_erp_login_brand) form.o_erp_native_form .form-control:focus {
+    border-color: #9274e8;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(118, 84, 214, .12);
+}
+
+body:has(.o_erp_login_brand) form.o_erp_native_form .btn-primary {
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #9272e8, #6846c5);
+    box-shadow: 0 10px 24px rgba(104, 70, 197, .22);
+}
+
+body:has(.o_erp_login_brand) form.o_erp_native_form label { color: #47536a; }
+body:has(.o_erp_login_brand) form.o_erp_native_form a { color: var(--erp-accent); }
+
+body:has(.o_erp_login_brand) .o_erp_login_brand-mobile { display: none; }
+
+@media (max-width: 900px) {
+    body:has(.o_erp_login_brand) .o_database_list { grid-template-columns: minmax(0, 1fr) minmax(350px, 48%); padding: 0 2.5vw 0 4vw; }
+    .o_erp_brand-copy h1 { font-size: clamp(2rem, 5vw, 3.3rem); }
+    .o_erp_brand-mark { margin-bottom: 1.8rem; }
+    body:has(.o_erp_login_brand) form.o_erp_native_form { padding: 2rem; }
+}
+
+@media (max-width: 680px) {
+    body:has(.o_erp_login_brand) .o_database_list { display: block; height: 100vh; padding: 1rem; }
+    .o_erp_login_brand { display: none; }
+    body:has(.o_erp_login_brand) form.o_erp_native_form { width: 100%; max-width: none; height: calc(100vh - 2rem); max-height: none; padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

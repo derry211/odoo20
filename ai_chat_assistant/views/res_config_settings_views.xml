@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ai_chat" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ai.chat</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="AI Chat Assistant" name="ai_chat_assistant_settings">
+                    <setting id="ai_chat_api_key_setting" string="API Key" help="Command Code Provider API key. Only administrators can view or change this setting.">
+                        <field name="ai_chat_api_key" password="True" placeholder="Isi API key provider Anda"/>
+                    </setting>
+                    <setting id="ai_chat_base_url_setting" string="Base URL" help="OpenAI-compatible API base URL, ditambah /chat/completions saat memanggil provider.">
+                        <field name="ai_chat_base_url" placeholder="https://api.commandcode.ai/provider/v1"/>
+                    </setting>
+                    <setting id="ai_chat_text_model_setting" string="Text Model" help="Model yang dipakai untuk chat teks.">
+                        <field name="ai_chat_text_model"/>
+                    </setting>
+                    <setting id="ai_chat_vision_model_setting" string="Vision Model" help="Model yang otomatis dipakai saat pengguna melampirkan gambar.">
+                        <field name="ai_chat_vision_model"/>
+                    </setting>
+                    <setting id="ai_chat_system_prompt_setting" string="System Prompt" help="Instruksi dasar untuk asisten AI.">
+                        <field name="ai_chat_system_prompt" widget="text"/>
+                    </setting>
+                    <setting id="ai_chat_history_limit_setting" string="History Limit" help="Jumlah maksimum pesan sebelumnya yang dikirim sebagai konteks.">
+                        <field name="ai_chat_history_limit"/>
+                    </setting>
+                    <setting id="ai_chat_max_tokens_setting" string="Max Tokens" help="Batas maksimum token jawaban AI.">
+                        <field name="ai_chat_max_tokens"/>
+                    </setting>
+                    <setting id="ai_chat_temperature_setting" string="Temperature" help="Kreativitas jawaban (0.0 - 2.0).">
+                        <field name="ai_chat_temperature"/>
+                    </setting>
+                    <setting id="ai_chat_web_enabled_setting" string="Web Access (Internet Tools)" help="Izinkan AI mencari di internet, membaca halaman web, dan mengambil data cuaca real-time.">
+                        <field name="ai_chat_web_enabled"/>
+                    </setting>
+                    <setting id="ai_chat_web_max_results_setting" string="Web Search Max Results" help="Jumlah maksimum hasil pencarian yang diberikan ke AI (1-10).">
+                        <field name="ai_chat_web_max_results"/>
+                    </setting>
+                    <setting id="ai_chat_web_fetch_chars_setting" string="Web Page Max Characters" help="Batas karakter teks yang dibaca dari sebuah halaman web (500-20000).">
+                        <field name="ai_chat_web_fetch_chars"/>
+                    </setting>
+                    <setting id="ai_chat_max_image_mb_setting" string="Max Image Size (MB)" help="Ukuran maksimum gambar yang dapat diunggah.">
+                        <field name="ai_chat_max_image_mb"/>
+                    </setting>
+                    <setting id="ai_chat_max_file_mb_setting" string="Max File Size (MB)" help="Ukuran maksimum dokumen/arsip yang dapat diunggah.">
+                        <field name="ai_chat_max_file_mb"/>
+                    </setting>
+                    <setting id="ai_chat_max_files_setting" string="Max Files per Message" help="Jumlah maksimum file dalam satu pesan.">
+                        <field name="ai_chat_max_files"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

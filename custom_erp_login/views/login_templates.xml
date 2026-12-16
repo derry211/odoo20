@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="login_layout" inherit_id="web.login" name="Modern ERP Login">
+        <xpath expr="//form[@role='form']" position="before">
+            <section class="o_erp_login_brand" aria-label="ERP information">
+                <div class="o_erp_brand-mark">ERP<span>.</span></div>
+                <div class="o_erp_brand-copy">
+                    <p class="o_erp_eyebrow">BUSINESS OPERATIONS PLATFORM</p>
+                    <h1 class="o_erp_magnetic" data-magnetic-text="true">Enterprise Resource Planning</h1>
+                    <p class="o_erp_subtitle">
+                        Integrated business operations with <strong>Odoo</strong> &amp; <strong>SAP</strong>.
+                    </p>
+                </div>
+                <div class="o_erp_features" aria-label="Platform capabilities">
+                    <span class="o_erp_feature" data-magnetic="true">WMS</span>
+                    <span class="o_erp_feature" data-magnetic="true">Integration</span>
+                    <span class="o_erp_feature" data-magnetic="true">Reporting</span>
+                </div>
+                <p class="o_erp_scroll-hint"><span class="o_erp_scroll-dot"></span> Secure enterprise workspace</p>
+            </section>
+        </xpath>
+        <xpath expr="//form[@role='form']" position="attributes">
+            <attribute name="class" add="o_erp_native_form" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

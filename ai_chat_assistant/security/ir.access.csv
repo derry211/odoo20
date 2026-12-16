@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_ai_chat_session_user,AI Chat Session (own records),ai.chat.session,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_ai_chat_message_user,AI Chat Message (own records),ai.chat.message,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_ai_chat_file_user,AI Chat File (own records),ai.chat.file,base.group_user,crud,"[('user_id', '=', user.id)]"

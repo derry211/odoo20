@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ai_chat_assistant.ChatAction">
+        <div class="o_ai_chat" t-attf-class="o_ai_chat {{ this.state.sidebarOpen ? 'o_ai_chat_sidebar_open' : '' }}">
+            <aside class="o_ai_chat_sidebar">
+                <div class="o_ai_chat_sidebar_header">
+                    <div class="o_ai_chat_brand">
+                        <span class="o_ai_chat_logo"><i class="oi" data-icon="auto_awesome" aria-hidden="true"/></span>
+                        <span class="o_ai_chat_brand_text">AI Chat Assistant</span>
+                    </div>
+                    <button type="button" class="o_ai_chat_icon_btn o_ai_chat_sidebar_close" t-on-click="() => this.toggleSidebar()" title="Tutup sidebar">
+                        <i class="oi" data-icon="close" aria-hidden="true"/>
+                    </button>
+                </div>
+                <button type="button" class="o_ai_chat_new_btn" t-on-click="() => this.newChat()">
+                    <i class="oi" data-icon="add" aria-hidden="true"/>
+                    <span>New Chat</span>
+                </button>
+                <div class="o_ai_chat_sessions_label">RIWAYAT CHAT</div>
+                <div class="o_ai_chat_sessions">
+                    <t t-if="this.state.loadingSessions">
+                        <div class="o_ai_chat_sidebar_hint">Memuat sesi...</div>
+                    </t>
+                    <t t-elif="!this.state.sessions.length">
+                        <div class="o_ai_chat_sidebar_hint">Belum ada riwayat chat.</div>
+                    </t>
+                    <t t-else="">
+                        <div t-foreach="this.state.sessions" t-as="session" t-key="session.id"
+                             t-attf-class="o_ai_chat_session {{ session.id === this.state.activeSessionId ? 'active' : '' }}"
+                             t-on-click="() => this.selectSession(session.id)">
+                            <i class="oi o_ai_chat_session_icon" data-icon="chat_bubble" aria-hidden="true"/>
+                            <span class="o_ai_chat_session_title" t-esc="session.name"/>
+                            <button type="button" class="o_ai_chat_delete_btn" t-on-click="(ev) => this.deleteSession(session, ev)" title="Hapus sesi">
+                                <i class="oi" data-icon="delete" aria-hidden="true"/>
+                            </button>
+                        </div>
+                    </t>
+                </div>
+                <div class="o_ai_chat_sidebar_footer">
+                    <button type="button" class="o_ai_chat_settings_btn" t-on-click="() => this.openSettings()">
+                        <i class="oi" data-icon="tune" aria-hidden="true"/>
+                        <span>Pengaturan AI</span>
+                    </button>
+                </div>
+            </aside>
+
+            <div class="o_ai_chat_backdrop" t-on-click="() => this.toggleSidebar()"/>
+
+            <main class="o_ai_chat_main" t-on-dragover="this.onDragOver" t-on-dragleave="this.onDragLeave" t-on-drop="this.onDrop">
+                <header class="o_ai_chat_header">
+                    <button type="button" class="o_ai_chat_icon_btn o_ai_chat_menu_btn" t-on-click="() => this.toggleSidebar()" title="Buka sidebar">
+                        <i class="oi" data-icon="menu" aria-hidden="true"/>
+                    </button>
+                    <div class="o_ai_chat_header_title">
+                        <h5 class="o_ai_chat_title" t-esc="this.activeSessionName"/>
+                        <small class="o_ai_chat_subtitle">Asisten AI · buat file, dokumen &amp; arsip</small>
+                    </div>
+                    <button type="button" class="o_ai_chat_icon_btn" t-on-click="() => this.openSettings()" title="Pengaturan AI">
+                        <i class="oi" data-icon="tune" aria-hidden="true"/>
+                    </button>
+                </header>
+
+                <div class="o_ai_chat_messages" t-ref="this.scrollRef">
+                    <t t-if="this.state.loadingMessages">
+                        <div class="o_ai_chat_loading">
+                            <i class="oi o_ai_chat_spin" data-icon="progress_activity" aria-hidden="true"/>
+                            <span>Memuat percakapan...</span>
+                        </div>
+                    </t>
+                    <div t-elif="!this.hasMessages" class="o_ai_chat_welcome">
+                        <div class="o_ai_chat_welcome_logo"><i class="oi" data-icon="auto_awesome" aria-hidden="true"/></div>
+                        <h3 class="o_ai_chat_welcome_title">Halo! Ada yang bisa saya bantu?</h3>
+                        <p class="o_ai_chat_welcome_text">Tanyakan apa saja, unggah dokumen atau gambar untuk dianalisis, minta AI membuat file (DOCX, XLSX, PPTX, PDF, CSV, Markdown), atau kompres dan ekstrak arsip.</p>
+                        <div class="o_ai_chat_suggestions">
+                            <button t-foreach="this.suggestions" t-as="suggestion" t-key="suggestion" type="button"
+                                    class="o_ai_chat_suggestion" t-on-click="() => this.useSuggestion(suggestion)">
+                                <span t-esc="suggestion"/>
+                            </button>
+                        </div>
+                    </div>
+                    <t t-else="">
+                        <div t-foreach="this.state.messages" t-as="msg" t-key="msg.id"
+                             t-attf-class="o_ai_chat_msg o_ai_chat_msg_{{ msg.role }}">
+                            <div t-attf-class="o_ai_chat_avatar o_ai_chat_avatar_{{ msg.role }}">
+                                <i t-if="msg.role === 'assistant'" class="oi" data-icon="auto_awesome" aria-hidden="true"/>
+                                <i t-else="" class="oi" data-icon="person" aria-hidden="true"/>
+                            </div>
+                            <div class="o_ai_chat_bubble">
+                                <t t-if="msg.role === 'user'">
+                                    <div t-if="this.messageImages(msg).length" class="o_ai_chat_msg_images">
+                                        <div t-foreach="this.messageImages(msg)" t-as="image" t-key="image.id or image.localId"
+                                             class="o_ai_chat_msg_image">
+                                            <img t-att-src="image.url or image.preview_url" t-att-alt="image.name"/>
+                                        </div>
+                                    </div>
+                                    <div t-if="msg.content" class="o_ai_chat_user_text" t-esc="msg.content"/>
+                                </t>
+                                <t t-elif="msg.status === 'error'">
+                                    <div class="o_ai_chat_error_bubble">
+                                        <i class="oi" data-icon="warning" aria-hidden="true"/>
+                                        <span t-esc="msg.error_message || 'Terjadi kesalahan saat menghubungi AI.'"/>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="o_ai_chat_markdown" t-out="this.renderMarkdown(msg.content)"/>
+                                </t>
+                                <div t-if="this.messageFiles(msg).length" class="o_ai_chat_files">
+                                    <div t-foreach="this.messageFiles(msg)" t-as="file" t-key="file.id or file.localId"
+                                         t-attf-class="o_ai_chat_file_card {{ file.direction === 'generated' ? 'o_ai_chat_file_generated' : '' }}">
+                                        <a t-if="file.url" class="o_ai_chat_file_link" t-att-href="file.url"
+                                           t-att-download="file.name" target="_blank" rel="noopener noreferrer"
+                                           t-att-title="'Unduh ' + file.name">
+                                            <span class="o_ai_chat_file_icon">
+                                                <i class="oi" t-att-data-icon="this.fileIcon(file)" aria-hidden="true"/>
+                                            </span>
+                                            <span class="o_ai_chat_file_info">
+                                                <span class="o_ai_chat_file_name" t-esc="file.name"/>
+                                                <span class="o_ai_chat_file_meta">
+                                                    <span t-if="file.direction === 'generated'" class="o_ai_chat_file_badge">Dibuat AI</span>
+                                                    <span t-if="file.size" t-esc="this.formatBytes(file.size)"/>
+                                                    <span t-if="file.extracted_info" t-esc="file.extracted_info"/>
+                                                </span>
+                                            </span>
+                                            <i class="oi o_ai_chat_file_download" data-icon="download" aria-hidden="true"/>
+                                        </a>
+                                        <div t-else="" class="o_ai_chat_file_link">
+                                            <span class="o_ai_chat_file_icon">
+                                                <i class="oi" t-att-data-icon="this.fileIcon(file)" aria-hidden="true"/>
+                                            </span>
+                                            <span class="o_ai_chat_file_info">
+                                                <span class="o_ai_chat_file_name" t-esc="file.name"/>
+                                                <span class="o_ai_chat_file_meta">
+                                                    <span t-if="file.size" t-esc="this.formatBytes(file.size)"/>
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div t-if="msg.role === 'assistant' and msg.status === 'done'" class="o_ai_chat_meta">
+                                    <span t-if="msg.model_name" t-esc="msg.model_name"/>
+                                    <span t-if="msg.total_tokens"> · <t t-esc="this.formatNumber(msg.total_tokens)"/> token</span>
+                                    <button type="button" class="o_ai_chat_meta_btn" t-on-click="() => this.copyMessage(msg)" title="Salin pesan">
+                                        <i class="oi" t-att-data-icon="this.state.copiedId === msg.id ? 'check' : 'content_copy'" aria-hidden="true"/>
+                                        <span t-esc="this.state.copiedId === msg.id ? 'Disalin' : 'Salin'"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div t-if="this.state.sending" class="o_ai_chat_msg o_ai_chat_msg_assistant">
+                            <div class="o_ai_chat_avatar o_ai_chat_avatar_assistant"><i class="oi" data-icon="auto_awesome" aria-hidden="true"/></div>
+                            <div class="o_ai_chat_bubble o_ai_chat_typing_bubble">
+                                <span class="o_ai_chat_typing_dots"><i/>·<i/>·<i/></span>
+                                <span class="o_ai_chat_typing_text">Sedang berpikir...</span>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <div t-if="this.state.error" class="o_ai_chat_error_bar">
+                    <i class="oi" data-icon="error" aria-hidden="true"/>
+                    <span class="o_ai_chat_error_bar_text" t-esc="this.state.error"/>
+                    <button t-if="this.state.error.includes('API key')" type="button" class="o_ai_chat_link_btn" t-on-click="() => this.openSettings()">Buka Pengaturan</button>
+                    <button type="button" class="o_ai_chat_icon_btn" t-on-click="() => this.closeError()" title="Tutup">
+                        <i class="oi" data-icon="close" aria-hidden="true"/>
+                    </button>
+                </div>
+
+                <footer class="o_ai_chat_composer">
+                    <div t-if="this.state.pendingAttachments.length" class="o_ai_chat_pending_list">
+                        <div t-foreach="this.state.pendingAttachments" t-as="pending" t-key="pending.localId" class="o_ai_chat_pending">
+                            <div t-if="pending.is_image" class="o_ai_chat_pending_thumb">
+                                <img t-att-src="pending.preview" t-att-alt="pending.name"/>
+                            </div>
+                            <div t-else="" class="o_ai_chat_pending_thumb o_ai_chat_pending_file_icon">
+                                <i class="oi" t-att-data-icon="this.fileIcon(pending)" aria-hidden="true"/>
+                            </div>
+                            <div class="o_ai_chat_pending_info">
+                                <span class="o_ai_chat_pending_name" t-esc="pending.name"/>
+                                <span class="o_ai_chat_pending_size" t-esc="this.formatBytes(pending.size)"/>
+                            </div>
+                            <button type="button" class="o_ai_chat_icon_btn" t-on-click="() => this.removeAttachment(pending_index)" t-att-disabled="this.state.sending" title="Hapus lampiran">
+                                <i class="oi" data-icon="close" aria-hidden="true"/>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="o_ai_chat_input_row">
+                        <input type="file" class="d-none" multiple="multiple" t-ref="this.fileInputRef" t-on-change="this.onFileChange" t-att-disabled="this.state.sending"/>
+                        <button type="button" class="o_ai_chat_icon_btn o_ai_chat_attach_btn" t-on-click="() => this.openFilePicker()" t-att-disabled="this.state.sending" title="Lampirkan file atau gambar">
+                            <i class="oi" data-icon="attach_file" aria-hidden="true"/>
+                        </button>
+                        <textarea class="o_ai_chat_textarea" rows="1" t-ref="this.textareaRef"
+                                  t-model="this.draft" t-on-keydown="this.onKeydown" t-on-paste="this.onPaste"
+                                  placeholder="Tulis pesan... (lampirkan file dengan tombol klip atau seret ke sini)"
+                                  t-att-disabled="this.state.sending"/>
+                        <button type="button" class="o_ai_chat_send_btn" t-att-disabled="!this.canSend" t-on-click="() => this.sendMessage()" title="Kirim pesan">
+                            <i t-if="this.state.sending" class="oi o_ai_chat_spin" data-icon="progress_activity" aria-hidden="true"/>
+                            <i t-else="" class="oi" data-icon="send" aria-hidden="true"/>
+                            <span>Kirim</span>
+                        </button>
+                    </div>
+                    <div class="o_ai_chat_composer_hint">
+                        <span>Enter kirim · Shift+Enter baris baru</span>
+                        <span>Lampiran maks. <t t-esc="this.state.limits.max_files"/> file · gambar ≤ <t t-esc="this.state.limits.max_image_mb"/> MB · file lain ≤ <t t-esc="this.state.limits.max_file_mb"/> MB</span>
+                    </div>
+                </footer>
+
+                <div t-if="this.state.dragActive" class="o_ai_chat_drop_overlay">
+                    <div class="o_ai_chat_drop_box">
+                        <i class="oi o_ai_chat_drop_icon" data-icon="cloud_upload" aria-hidden="true"/>
+                        <strong>Lepaskan file di sini untuk dilampirkan</strong>
+                        <span>Gambar, dokumen, spreadsheet, presentasi, arsip ZIP, dan lainnya</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="aesthetic_login_form" inherit_id="web.login" priority="30">
+        <xpath expr="//form[@role='form']//button[@type='submit'][not(@name)]" position="attributes">
+            <attribute name="class" add="o_aesthetic_login_button" separator=" "/>
+            <attribute name="data-magnetic">true</attribute>
+        </xpath>
+
+        <xpath expr="//form[@role='form']" position="attributes">
+            <attribute name="class" add="o_aesthetic_login_form o_erp_login_card" separator=" "/>
+            <attribute name="data-login-interactive">true</attribute>
+        </xpath>
+
+        <xpath expr="//form[@role='form']" position="before">
+            <section class="o_erp_login_branding" aria-label="Enterprise Resource Planning">
+                <div class="o_erp_login_branding__glow" aria-hidden="true"/>
+                <div class="o_erp_login_particles" aria-hidden="true"/>
+                <div class="o_erp_login_branding__content">
+                    <p class="o_erp_login_eyebrow">Integrated Business Operations</p>
+                    <h1 class="o_erp_login_title" data-magnetic-text="Enterprise Resource Planning">Enterprise Resource Planning</h1>
+                    <p class="o_erp_login_subtitle">Integrated Business Operations with Odoo &amp; SAP.</p>
+                </div>
+            </section>
+        </xpath>
+
+        <xpath expr="//form[@role='form']/input[@name='csrf_token']" position="after">
+            <div class="o_erp_login_intro">
+                <div class="o_erp_login_mark">ERP</div>
+                <div class="o_erp_login_mark_line" aria-hidden="true"/>
+                <h2>Welcome</h2>
+                <p>Sign in to continue to ERP System</p>
+            </div>
+        </xpath>
+
+        <xpath expr="//form[@role='form']//div[contains(@class, 'oe_login_buttons')]" position="before">
+            <div class="o_erp_login_options">
+                <label class="o_erp_login_remember">
+                    <input type="checkbox" class="o_erp_remember_checkbox"/>
+                    <span>Remember me</span>
+                </label>
+                <a href="/web/reset_password">Forgot Password?</a>
+            </div>
+        </xpath>
+
+        <xpath expr="//form[@role='form']//div[contains(@class, 'field-login')]//label" position="replace">
+            <label for="login" class="form-label"><span class="fa fa-user-o" aria-hidden="true"/> Username or Email</label>
+        </xpath>
+
+        <xpath expr="//form[@role='form']//div[contains(@class, 'field-login')]//input" position="attributes">
+            <attribute name="placeholder">Username or Email</attribute>
+        </xpath>
+
+        <xpath expr="//form[@role='form']//div[contains(@class, 'o_caps_lock_warning')]//label" position="replace">
+            <label for="password" class="form-label"><span class="fa fa-lock" aria-hidden="true"/> Password</label>
+        </xpath>
+
+        <xpath expr="//form[@role='form']//div[contains(@class, 'o_caps_lock_warning')]//input" position="attributes">
+            <attribute name="placeholder">Password</attribute>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,369 @@
+/* Aesthetic Login Page 1.1 - Odoo 20 Community */
+
+body:has(.o_aesthetic_login_form) {
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #07111f !important;
+}
+
+body:has(.o_aesthetic_login_form) > main,
+body:has(.o_aesthetic_login_form) .container {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 0 !important;
+}
+
+body:has(.o_aesthetic_login_form) > main {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(430px, 39%);
+    align-items: stretch;
+    background: linear-gradient(90deg, rgba(8, 20, 38, 0.2), rgba(8, 20, 38, 0.08)), url('/aesthetic_login_page/static/src/img/warehouse-login.png') center center / cover no-repeat;
+}
+
+body:has(.o_aesthetic_login_form) .o_database_list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(430px, 39%);
+    align-items: stretch;
+    justify-content: stretch;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.o_erp_login_branding {
+    position: relative;
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    flex: none;
+    align-items: center;
+    min-width: 0;
+    height: 100vh;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(90deg, rgba(4, 16, 29, 0.76), rgba(7, 35, 53, 0.12));
+}
+
+.o_erp_login_branding::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    content: '';
+    opacity: 0.23;
+    background-image: linear-gradient(rgba(111, 220, 210, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 220, 210, 0.12) 1px, transparent 1px);
+    background-size: 42px 42px;
+    transform: translate(var(--parallax-x, 0), var(--parallax-y, 0));
+    transition: transform 0.35s ease-out;
+}
+
+.o_erp_login_branding::after {
+    position: absolute;
+    top: var(--pointer-y, -1000px);
+    left: var(--pointer-x, -1000px);
+    width: 360px;
+    height: 360px;
+    content: '';
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(106, 230, 215, 0.18), transparent 68%);
+    transform: translate(-50%, -50%);
+}
+
+.o_erp_login_branding__glow {
+    position: absolute;
+    right: -140px;
+    bottom: -160px;
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(112, 227, 215, 0.22);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(112, 227, 215, 0.04), 0 0 0 58px rgba(112, 227, 215, 0.025);
+    animation: o_erp_float 8s ease-in-out infinite;
+}
+
+.o_erp_login_branding__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 680px;
+    margin: 0;
+    padding: 2.5rem 7vw;
+    text-align: left;
+    animation: o_erp_reveal 0.8s ease both;
+}
+
+.o_erp_login_eyebrow {
+    margin: 0 0 0.8rem;
+    color: #6de0d0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.o_erp_login_title {
+    margin: 0;
+    max-width: 620px;
+    color: #f4fbff;
+    font-size: clamp(2.25rem, 3.7vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+}
+
+.o_erp_letter {
+    display: inline-block;
+    transition: transform 0.18s ease-out;
+}
+
+.o_erp_login_subtitle {
+    max-width: 470px;
+    margin: 1.5rem 0 0;
+    color: rgba(232, 246, 249, 0.72);
+    font-size: 1.05rem;
+}
+
+.o_erp_login_capabilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 2rem;
+}
+
+.o_erp_login_capabilities span {
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgba(148, 225, 218, 0.22);
+    border-radius: 999px;
+    color: rgba(240, 255, 253, 0.84);
+    background: rgba(70, 180, 168, 0.09);
+    font-size: 0.76rem;
+}
+
+.o_erp_login_warehouse {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 5rem;
+    color: rgba(110, 221, 210, 0.24);
+    font-size: 5rem;
+    animation: o_erp_float 7s ease-in-out infinite reverse;
+}
+
+.o_erp_login_card {
+    position: relative;
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    flex: none;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100vh - 8vh);
+    min-width: 0;
+    margin: 4vh 5vw 4vh 2vw;
+    padding: 2.5rem clamp(2.5rem, 4.5vw, 5.5rem);
+    border: 0 !important;
+    border-radius: 25px !important;
+    background: rgba(248, 250, 255, 0.94) !important;
+    box-shadow: 0 20px 60px rgba(21, 31, 58, 0.2) !important;
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: left !important;
+    animation: o_erp_reveal 0.8s 0.12s ease both;
+}
+
+.o_erp_login_intro {
+    margin: 0 0 1.2rem;
+    text-align: left;
+}
+
+.o_erp_login_mark {
+    color: #202a45;
+    font-size: 3.2rem;
+    font-weight: 500;
+    letter-spacing: -0.08em;
+    line-height: 1;
+    text-align: center;
+}
+
+.o_erp_login_mark_line {
+    width: 60px;
+    height: 5px;
+    margin: 0.6rem auto 1.4rem;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #a047e8, #6741ce);
+}
+
+.o_erp_login_intro h2 {
+    margin: 0;
+    color: #102039;
+    font-size: 2.15rem;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+}
+
+.o_erp_login_intro > p:last-child {
+    margin: 0.55rem 0 0;
+    color: #738097;
+}
+
+.o_erp_login_card label {
+    color: #26364f;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.o_erp_login_card .form-control {
+    min-height: 59px;
+    border: 1px solid #dbe3ed;
+    border-radius: 12px;
+    background: rgba(246, 248, 253, 0.82);
+    color: #17243a;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Keep every native Odoo field inside the first viewport. */
+.o_erp_login_card > .mb-3,
+.o_erp_login_card > .o_caps_lock_warning,
+.o_erp_login_card > .o_erp_login_options,
+.o_erp_login_card > .oe_login_buttons {
+    flex: 0 0 auto;
+}
+
+.o_erp_login_card > .mb-3,
+.o_erp_login_card > .o_caps_lock_warning {
+    margin-bottom: 0.7rem !important;
+}
+
+.o_erp_login_card > .mb-3 label,
+.o_erp_login_card > .o_caps_lock_warning label {
+    margin-bottom: 0.3rem;
+}
+
+.o_erp_login_card > .mb-3 .input-group,
+.o_erp_login_card > .o_caps_lock_warning .input-group {
+    margin-bottom: 0 !important;
+}
+
+.o_erp_login_card .o_erp_login_options {
+    text-align: left;
+}
+
+.o_erp_login_card .oe_login_buttons {
+    margin-bottom: 0 !important;
+    padding-top: 0.25rem !important;
+}
+
+.o_erp_login_card .oe_login_buttons .btn {
+    margin-bottom: 0 !important;
+}
+
+.o_erp_login_card .field-login .form-label,
+.o_erp_login_card .o_caps_lock_warning .form-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #4c5870;
+    font-size: 0.9rem;
+}
+
+.o_erp_login_card .field-login .form-label span,
+.o_erp_login_card .o_caps_lock_warning .form-label span {
+    font-size: 1.15rem;
+}
+
+.o_erp_login_card .form-control:focus {
+    border-color: #43b9ad;
+    box-shadow: 0 0 0 4px rgba(67, 185, 173, 0.14);
+    transform: translateY(-1px);
+}
+
+.o_erp_login_options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0.15rem 0 0.65rem;
+    font-size: 0.78rem;
+}
+
+.o_erp_login_remember {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+}
+
+.o_erp_login_remember input {
+    accent-color: #39aa9e;
+}
+
+.o_erp_login_options a {
+    color: #168c83;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.o_aesthetic_login_button {
+    position: relative;
+    min-height: 60px;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 12px;
+    background: linear-gradient(100deg, #914fe0, #6034be) !important;
+    box-shadow: 0 12px 24px rgba(111, 59, 203, 0.25);
+    font-weight: 700;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.o_aesthetic_login_button:hover {
+    box-shadow: 0 16px 28px rgba(26, 148, 143, 0.3);
+}
+
+.o_erp_ripple {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    animation: o_erp_ripple 0.6s ease-out forwards;
+}
+
+@keyframes o_erp_reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes o_erp_float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes o_erp_ripple { to { width: 420px; height: 420px; opacity: 0; } }
+
+@media (max-width: 900px) {
+    body:has(.o_aesthetic_login_form) .o_database_list { grid-template-columns: minmax(0, 1fr) minmax(360px, 50%); }
+    .o_erp_login_card { padding: 3rem 2.25rem; }
+    .o_erp_login_branding__content { padding: 2rem 3rem; }
+    .o_erp_login_warehouse { margin-top: 3rem; font-size: 3.5rem; }
+}
+
+@media (max-width: 680px) {
+    body:has(.o_aesthetic_login_form) .o_database_list { display: block; height: 100vh; min-height: 100vh; }
+    .o_erp_login_branding { display: none; }
+    .o_erp_login_card { display: flex; width: calc(100% - 2rem); min-width: 0; height: calc(100vh - 2rem); min-height: 0; margin: 1rem; padding: 1.25rem; box-shadow: none !important; }
+    .o_erp_login_mark { font-size: 2.6rem; }
+    .o_erp_login_mark_line { margin-bottom: 0.9rem; }
+    .o_erp_login_intro { margin-bottom: 0.8rem; }
+    .o_erp_login_intro h2 { font-size: 1.8rem; }
+    .o_erp_login_card .form-control { min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_erp_login_branding__content, .o_erp_login_card, .o_erp_login_branding__glow, .o_erp_login_warehouse { animation: none; }
+    .o_erp_letter, .o_erp_login_branding::before, .o_erp_login_card .form-control { transition: none; }
+}
