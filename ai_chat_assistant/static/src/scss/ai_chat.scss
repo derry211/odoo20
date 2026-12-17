@@ -803,6 +803,38 @@
     max-width: 420px;
 }
 
+.o_ai_chat_media_preview {
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+    background: #15121c;
+    border: 1px solid var(--ai-border);
+    border-bottom: 0;
+
+    video,
+    img {
+        display: block;
+        width: 100%;
+        max-height: 320px;
+        object-fit: contain;
+        background: #15121c;
+    }
+}
+
+.o_ai_chat_media_preview + .o_ai_chat_file_link {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.o_ai_chat_audio_preview {
+    padding: 10px;
+    background: var(--ai-bg);
+
+    audio {
+        width: 100%;
+        display: block;
+    }
+}
+
 .o_ai_chat_file_link {
     display: flex;
     align-items: center;

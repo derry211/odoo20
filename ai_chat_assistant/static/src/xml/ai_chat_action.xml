@@ -107,6 +107,19 @@
                                 <div t-if="this.messageFiles(msg).length" class="o_ai_chat_files">
                                     <div t-foreach="this.messageFiles(msg)" t-as="file" t-key="file.id or file.localId"
                                          t-attf-class="o_ai_chat_file_card {{ file.direction === 'generated' ? 'o_ai_chat_file_generated' : '' }}">
+                                        <div t-if="file.is_video and file.preview_url" class="o_ai_chat_media_preview">
+                                            <video controls="controls" preload="metadata" t-att-src="file.preview_url">
+                                                Browser Anda tidak mendukung pemutaran video.
+                                            </video>
+                                        </div>
+                                        <div t-elif="file.is_audio and file.preview_url" class="o_ai_chat_media_preview o_ai_chat_audio_preview">
+                                            <audio controls="controls" preload="metadata" t-att-src="file.preview_url">
+                                                Browser Anda tidak mendukung pemutaran audio.
+                                            </audio>
+                                        </div>
+                                        <div t-elif="file.is_image and (file.preview_url or file.url)" class="o_ai_chat_media_preview">
+                                            <img t-att-src="file.preview_url or file.url" t-att-alt="file.name"/>
+                                        </div>
                                         <a t-if="file.url" class="o_ai_chat_file_link" t-att-href="file.url"
                                            t-att-download="file.name" target="_blank" rel="noopener noreferrer"
                                            t-att-title="'Unduh ' + file.name">
@@ -200,7 +213,7 @@
                     </div>
                     <div class="o_ai_chat_composer_hint">
                         <span>Enter kirim · Shift+Enter baris baru</span>
-                        <span>Lampiran maks. <t t-esc="this.state.limits.max_files"/> file · gambar ≤ <t t-esc="this.state.limits.max_image_mb"/> MB · file lain ≤ <t t-esc="this.state.limits.max_file_mb"/> MB</span>
+                        <span>Lampiran maks. <t t-esc="this.state.limits.max_files"/> file · gambar ≤ <t t-esc="this.state.limits.max_image_mb"/> MB · video ≤ <t t-esc="this.state.limits.max_video_mb"/> MB · file lain ≤ <t t-esc="this.state.limits.max_file_mb"/> MB</span>
                     </div>
                 </footer>
 
@@ -208,7 +221,7 @@
                     <div class="o_ai_chat_drop_box">
                         <i class="oi o_ai_chat_drop_icon" data-icon="cloud_upload" aria-hidden="true"/>
                         <strong>Lepaskan file di sini untuk dilampirkan</strong>
-                        <span>Gambar, dokumen, spreadsheet, presentasi, arsip ZIP, dan lainnya</span>
+                        <span>Gambar, video, audio, dokumen, spreadsheet, presentasi, arsip ZIP, dan lainnya</span>
                     </div>
                 </div>
             </main>

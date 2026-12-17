@@ -144,6 +144,12 @@ function guessCategory(name, mimetype) {
     if (IMAGE_TYPES.includes(mt) || /\.(jpe?g|png|gif|webp)$/.test(lower)) {
         return "image";
     }
+    if (mt.startsWith("video/") || /\.(mp4|m4v|mov|webm|mkv|avi|mpg|mpeg|wmv|flv|3gp|ogv)$/.test(lower)) {
+        return "video";
+    }
+    if (mt.startsWith("audio/") || /\.(mp3|wav|m4a|aac|ogg|oga|opus|flac)$/.test(lower)) {
+        return "audio";
+    }
     if (/\.(zip|tar|tgz|gz|rar|7z)$/.test(lower) || mt.includes("zip") || mt.includes("compressed")) {
         return "archive";
     }
@@ -174,6 +180,8 @@ function guessCategory(name, mimetype) {
 function fileIcon(category) {
     const icons = {
         image: "image",
+        video: "movie",
+        audio: "audiotrack",
         archive: "folder_zip",
         pdf: "picture_as_pdf",
         document: "description",
@@ -213,6 +221,7 @@ export class AiChatAction extends Component {
             limits: {
                 max_file_mb: 20,
                 max_image_mb: 5,
+                max_video_mb: 100,
                 max_files: 8,
             },
         });
@@ -263,6 +272,7 @@ export class AiChatAction extends Component {
                 this.state.limits = {
                     max_file_mb: config.max_file_mb || 20,
                     max_image_mb: config.max_image_mb || 5,
+                    max_video_mb: config.max_video_mb || 100,
                     max_files: config.max_files || 8,
                 };
             }
@@ -429,7 +439,9 @@ export class AiChatAction extends Component {
             }
             const category = guessCategory(file.name, file.type);
             const isImage = category === "image";
-            const maxMb = isImage ? limits.max_image_mb : limits.max_file_mb;
+            const maxMb = category === "video"
+                ? limits.max_video_mb
+                : (isImage ? limits.max_image_mb : limits.max_file_mb);
             if (file.size > maxMb * 1024 * 1024) {
                 errors.push(`Ukuran "${file.name || "file"}" melebihi batas ${maxMb} MB.`);
                 continue;
@@ -539,6 +551,8 @@ export class AiChatAction extends Component {
                 category: p.category,
                 direction: "upload",
                 is_image: p.is_image,
+                is_video: p.category === "video",
+                is_audio: p.category === "audio",
                 preview_url: p.preview || "",
                 url: "",
             })),
@@ -620,7 +634,9 @@ export class AiChatAction extends Component {
     }
 
     messageFiles(message) {
-        return (message?.files || []).filter((f) => !f.is_image);
+        return (message?.files || []).filter(
+            (f) => !f.is_image || f.direction === "generated",
+        );
     }
 
     fileIcon(file) {

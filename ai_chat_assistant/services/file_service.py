@@ -86,10 +86,44 @@ EXTRA_MIMETYPES = {
     '.webp': 'image/webp',
     '.bmp': 'image/bmp',
     '.svg': 'image/svg+xml',
+    '.mp4': 'video/mp4',
+    '.m4v': 'video/mp4',
+    '.mov': 'video/quicktime',
+    '.webm': 'video/webm',
+    '.mkv': 'video/x-matroska',
+    '.avi': 'video/x-msvideo',
+    '.mpg': 'video/mpeg',
+    '.mpeg': 'video/mpeg',
+    '.wmv': 'video/x-ms-wmv',
+    '.flv': 'video/x-flv',
+    '.3gp': 'video/3gpp',
+    '.ogv': 'video/ogg',
+    '.mp3': 'audio/mpeg',
+    '.wav': 'audio/wav',
+    '.m4a': 'audio/mp4',
+    '.aac': 'audio/aac',
+    '.ogg': 'audio/ogg',
+    '.oga': 'audio/ogg',
+    '.opus': 'audio/opus',
+    '.flac': 'audio/flac',
 }
 
 IMAGE_MIMETYPES = {'image/jpeg', 'image/png', 'image/gif', 'image/webp'}
 IMAGE_EXTENSIONS = ('.jpg', '.jpeg', '.png', '.gif', '.webp')
+VIDEO_MIMETYPES = {
+    'video/mp4', 'video/quicktime', 'video/webm', 'video/x-matroska',
+    'video/x-msvideo', 'video/mpeg', 'video/x-ms-wmv', 'video/x-flv',
+    'video/3gpp', 'video/mp2t', 'video/ogg',
+}
+VIDEO_EXTENSIONS = (
+    '.mp4', '.m4v', '.mov', '.webm', '.mkv', '.avi', '.mpg', '.mpeg',
+    '.wmv', '.flv', '.3gp', '.ogv',
+)
+AUDIO_MIMETYPES = {
+    'audio/mpeg', 'audio/wav', 'audio/x-wav', 'audio/mp4', 'audio/aac',
+    'audio/ogg', 'audio/opus', 'audio/flac', 'audio/webm',
+}
+AUDIO_EXTENSIONS = ('.mp3', '.wav', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.flac')
 
 TEXT_EXTENSIONS = {
     '.txt', '.md', '.markdown', '.csv', '.tsv', '.json', '.xml', '.yaml', '.yml',
@@ -147,6 +181,10 @@ def get_category(filename, mimetype=''):
     ext = '.' + lower.rsplit('.', 1)[-1] if '.' in lower else ''
     if mt in IMAGE_MIMETYPES or ext in IMAGE_EXTENSIONS:
         return 'image'
+    if mt in VIDEO_MIMETYPES or mt.startswith('video/') or ext in VIDEO_EXTENSIONS:
+        return 'video'
+    if mt in AUDIO_MIMETYPES or mt.startswith('audio/') or ext in AUDIO_EXTENSIONS:
+        return 'audio'
     if ext in ('.zip', '.tar', '.tgz', '.gz') or lower.endswith('.tar.gz') or mt in (
         'application/zip', 'application/x-tar', 'application/gzip', 'application/x-gzip',
     ):
@@ -461,6 +499,18 @@ def extract_content(raw, filename, mimetype=None, depth=0, budget=MAX_EXTRACT_CH
     }
     if category == 'image':
         result['info'] = 'Gambar dapat dianalisis menggunakan model vision.'
+        return result
+    if category == 'video':
+        try:
+            from .media_service import describe_video
+            metadata = describe_video(raw, filename, mimetype)
+            result['info'] = metadata.get('info') or f'Video ({len(raw)} bytes).'
+            result['mimetype'] = metadata.get('mimetype') or mimetype
+        except Exception as exc:
+            result['error'] = str(exc) or 'Video tidak dapat dibaca.'
+        return result
+    if category == 'audio':
+        result['info'] = f'File audio ({len(raw)} bytes).'
         return result
     try:
         if category == 'pdf':

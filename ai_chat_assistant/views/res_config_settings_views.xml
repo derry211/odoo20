@@ -46,6 +46,9 @@
                     <setting id="ai_chat_max_file_mb_setting" string="Max File Size (MB)" help="Ukuran maksimum dokumen/arsip yang dapat diunggah.">
                         <field name="ai_chat_max_file_mb"/>
                     </setting>
+                    <setting id="ai_chat_max_video_mb_setting" string="Max Video Size (MB)" help="Ukuran maksimum video yang dapat diunggah untuk diedit.">
+                        <field name="ai_chat_max_video_mb"/>
+                    </setting>
                     <setting id="ai_chat_max_files_setting" string="Max Files per Message" help="Jumlah maksimum file dalam satu pesan.">
                         <field name="ai_chat_max_files"/>
                     </setting>

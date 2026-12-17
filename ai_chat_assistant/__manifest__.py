@@ -1,8 +1,8 @@
 {
     'name': 'AI Chat Assistant',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.4.0',
     'category': 'Productivity',
-    'summary': 'Chat with AI inside Odoo with live internet access, file extraction, document creation, and archive tools',
+    'summary': 'AI chat with live internet, file tools, AI photo editing, video editing, and image generation',
     'author': 'Derry Sabastian',
     'license': 'LGPL-3',
     'depends': ['base', 'web', 'base_setup'],

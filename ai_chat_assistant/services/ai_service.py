@@ -23,6 +23,7 @@ DEFAULT_HISTORY_LIMIT = 20
 DEFAULT_MAX_TOKENS = 4096
 DEFAULT_TEMPERATURE = 0.7
 DEFAULT_MAX_FILE_MB = 20.0
+DEFAULT_MAX_VIDEO_MB = 100.0
 DEFAULT_MAX_FILES = 8
 DEFAULT_WEB_ENABLED = True
 DEFAULT_WEB_MAX_RESULTS = 6
@@ -136,6 +137,124 @@ WEB_TOOLS = [
     },
 ]
 
+MEDIA_CAPABILITY_PROMPT = """
+KEMAMPUAN EDIT FOTO, VIDEO, DAN AUDIO (WAJIB DIPATUHI):
+Kamu memiliki tool media yang menghasilkan file dan langsung melampirkannya ke jawaban:
+- edit_image: mengedit gambar terakhir yang diunggah pengguna atau gambar dari file_id, termasuk edit AI generatif (ubah gaya/tampilan, tambah atau ganti objek/karakter) dengan operasi generative_edit.
+- generate_image: membuat gambar baru dari deskripsi teks.
+- edit_video: mengedit video terakhir yang diunggah pengguna, membuat GIF, mengambil frame, atau mengekstrak audio.
+
+Aturan:
+1. Jika pengguna meminta mengedit/mengubah gambar atau video, BUAT gambar/video tersebut dengan tool media. Jangan hanya memberikan instruksi atau kode.
+2. Gunakan edit_image untuk gambar yang sudah diunggah. Gunakan generate_image bila pengguna meminta gambar baru tanpa file sumber. Untuk mengubah gaya/tampilan foto atau menambah/mengganti objek/karakter pada foto, gunakan edit_image dengan operasi {"op":"generative_edit","prompt":"<instruksi perubahan yang spesifik dan detail>"}. Prompt generative_edit harus menjelaskan hasil akhir secara konkret (gaya, objek/karakter, posisi, latar) dan sebaiknya dalam bahasa Inggris. Operasi generative_edit bisa dikombinasikan dengan operasi Pillow lain dalam urutan array, misalnya generative_edit lalu resize. Proses ini bisa memakan waktu 30-120 detik; panggil sekali dan tunggu hasilnya sampai selesai.
+3. Gunakan edit_video untuk video yang sudah diunggah. Untuk mengambil gambar dari video gunakan operasi extract_frame. Untuk mengubah video menjadi GIF gunakan operasi to_gif. Untuk mengambil audio gunakan extract_audio.
+4. Operasi diberikan sebagai array JSON berurutan. Contoh edit_image: {"operations":[{"op":"remove_background"},{"op":"resize","width":800},{"op":"watermark","text":"Hak Cipta","position":"bottom-right"}]}.
+5. Operasi gambar yang tersedia: resize (width/height/percent/keep_aspect), crop (aspect_ratio atau width/height/percent/x/y), rotate (degrees), flip (direction horizontal/vertical), grayscale, sepia, invert, adjust (brightness/contrast/saturation/sharpness), gamma (value), blur (radius), sharpen (amount), filter (preset vintage/warm/cool/bw/sepia/vivid/dreamy), border (width/color), rounded (radius), watermark (text/position/color/opacity/font_size/margin/stroke), text (sama seperti watermark), remove_background (model), replace_background (prompt/color/color1/color2), convert (format), compress (quality/max_dimension/format), generative_edit (prompt: ubah gaya/tampilan atau tambah/ganti objek/karakter dengan AI generatif). Output format dapat jpg, png, webp.
+6. Operasi video yang tersedia: trim (start/end/duration), crop (width/height/x/y), resize (width/height/percent/keep_aspect), rotate (degrees), flip (direction), grayscale, sepia, adjust (brightness/contrast/saturation), gamma (value), blur (radius), sharpen (amount), filter (preset), watermark (text/position/color/opacity/font_size/margin), text (sama), speed (factor), mute, volume (factor), fade (type in/out, duration, color), reverse, compress (quality/crf/max_dimension/preset/fps), convert (format), to_gif (fps/width), extract_frame (timestamp), extract_audio (format mp3/wav/m4a).
+7. Sebutkan file hasil secara singkat (nama dan ringkasan perubahan). File otomatis tersedia untuk diunduh pengguna; jangan menulis blok [FILE:] untuk media.
+8. Jika operasi gagal karena file tidak ada atau parameter tidak valid, jelaskan kesalahannya dengan jujur dan minta pengguna melampirkan file yang dimaksud.
+9. Panggil tool media sekali untuk satu hasil yang diminta. Jangan mengulang tool yang sama hanya karena ragu; percayai info hasil (dimensi, durasi, fps, format) yang dikembalikan tool.
+"""
+
+MEDIA_TOOLS = [
+    {
+        'type': 'function',
+        'function': {
+            'name': 'edit_image',
+            'description': (
+                'Edit an uploaded image and return a new image file attached to the answer. '
+                'Use for resize, crop, rotate, filters, watermark, background removal/replacement, '
+                'compression, format conversion, and AI generative edits. '
+                'For generative style changes or adding/replacing objects/characters, include '
+                '{"op":"generative_edit","prompt":"..."} in operations. Operations run in order.'
+            ),
+            'parameters': {
+                'type': 'object',
+                'properties': {
+                    'file_id': {
+                        'type': 'integer',
+                        'description': 'Optional AI chat file id. Omit to use the latest uploaded image.',
+                    },
+                    'operations': {
+                        'type': 'array',
+                        'items': {'type': 'object', 'additionalProperties': True},
+                        'description': (
+                            'Ordered operations. Each item has an "op" key, for example '
+                            '{"op":"resize","width":800} or {"op":"remove_background"}.'
+                        ),
+                    },
+                    'output_format': {
+                        'type': 'string',
+                        'description': 'Optional output format: jpg, png, or webp.',
+                    },
+                    'quality': {
+                        'type': 'integer',
+                        'description': 'Optional output quality 40-100 for JPEG/WebP.',
+                    },
+                },
+                'required': ['operations'],
+            },
+        },
+    },
+    {
+        'type': 'function',
+        'function': {
+            'name': 'generate_image',
+            'description': 'Generate a new image from a detailed text prompt and attach it to the answer.',
+            'parameters': {
+                'type': 'object',
+                'properties': {
+                    'prompt': {
+                        'type': 'string',
+                        'description': 'Detailed image description in English or Indonesian.',
+                    },
+                    'width': {'type': 'integer', 'description': 'Width in pixels, 256-2048.'},
+                    'height': {'type': 'integer', 'description': 'Height in pixels, 256-2048.'},
+                    'filename': {'type': 'string', 'description': 'Optional output filename.'},
+                },
+                'required': ['prompt'],
+            },
+        },
+    },
+    {
+        'type': 'function',
+        'function': {
+            'name': 'edit_video',
+            'description': (
+                'Edit an uploaded video, convert it to GIF, extract a frame, or extract audio. '
+                'The resulting file is attached to the answer automatically.'
+            ),
+            'parameters': {
+                'type': 'object',
+                'properties': {
+                    'file_id': {
+                        'type': 'integer',
+                        'description': 'Optional AI chat file id. Omit to use the latest uploaded video.',
+                    },
+                    'operations': {
+                        'type': 'array',
+                        'items': {'type': 'object', 'additionalProperties': True},
+                        'description': (
+                            'Ordered operations. Each item has an "op" key, for example '
+                            '{"op":"trim","start":2,"end":8} or {"op":"to_gif","fps":12}.'
+                        ),
+                    },
+                    'output_format': {
+                        'type': 'string',
+                        'description': 'Optional output format: mp4, webm, mov, mkv, gif, mp3.',
+                    },
+                    'quality': {
+                        'type': 'integer',
+                        'description': 'Optional quality preset 40-100.',
+                    },
+                },
+                'required': ['operations'],
+            },
+        },
+    },
+]
+
+
 INFORMASI_WAKTU_PROMPT = """
 INFORMASI WAKTU SERVER:
 {hari}, {tanggal} {bulan} {tahun}, pukul {jam}:{menit} ({zona}).
@@ -200,6 +319,7 @@ class AiChatService:
             'history_limit': icp.get_int('ai_chat_assistant.history_limit', DEFAULT_HISTORY_LIMIT),
             'max_image_mb': icp.get_float('ai_chat_assistant.max_image_mb', 5.0),
             'max_file_mb': icp.get_float('ai_chat_assistant.max_file_mb', DEFAULT_MAX_FILE_MB),
+            'max_video_mb': icp.get_float('ai_chat_assistant.max_video_mb', DEFAULT_MAX_VIDEO_MB),
             'max_files': icp.get_int('ai_chat_assistant.max_files', DEFAULT_MAX_FILES),
             'max_tokens': icp.get_int('ai_chat_assistant.max_tokens', DEFAULT_MAX_TOKENS),
             'temperature': icp.get_float('ai_chat_assistant.temperature', DEFAULT_TEMPERATURE),
@@ -294,7 +414,7 @@ class AiChatService:
             menit=f'{now.minute:02d}',
             zona=now.tzname() or 'waktu lokal server',
         ).strip()
-        system_parts = [system_prompt, waktu_context, FILE_CAPABILITY_PROMPT]
+        system_parts = [system_prompt, waktu_context, FILE_CAPABILITY_PROMPT, MEDIA_CAPABILITY_PROMPT]
         if config['web_enabled']:
             system_parts.append(WEB_CAPABILITY_PROMPT.strip())
         if extra_context:
@@ -419,8 +539,8 @@ class AiChatService:
             )
         return (content or '').strip() if isinstance(content, str) else ''
 
-    def chat_completion(self, session, extra_context=''):
-        """Call the AI provider with live web tools and return the final result."""
+    def chat_completion(self, session, extra_context='', tool_executor=None):
+        """Call the AI provider with web and media tools and return the final result."""
         config = self.get_config()
         if not config['api_key']:
             raise AiChatError(
@@ -446,10 +566,15 @@ class AiChatService:
         }
 
         web_enabled = bool(config['web_enabled'])
-        tools_enabled = web_enabled
         web_service = WebService(self.env) if web_enabled else None
+        web_tool_names = {'web_search', 'fetch_url', 'get_weather'}
+        media_tool_names = {'edit_image', 'generate_image', 'edit_video'}
+        available_tools = list(MEDIA_TOOLS)
+        if web_enabled:
+            available_tools = WEB_TOOLS + available_tools
+        tools_enabled = bool(available_tools)
         if tools_enabled:
-            payload['tools'] = WEB_TOOLS
+            payload['tools'] = available_tools
 
         total_prompt = 0
         total_completion = 0
@@ -458,6 +583,8 @@ class AiChatService:
         final_content = ''
         tool_rounds = 0
         executed_tool_calls = 0
+        web_tool_called = False
+        media_tool_called = False
 
         for round_index in range(MAX_TOOL_ROUNDS + 1):
             if tools_enabled and round_index == MAX_TOOL_ROUNDS:
@@ -486,7 +613,7 @@ class AiChatService:
             content = self._extract_message_text(message)
             tool_calls = message.get('tool_calls') or []
 
-            if web_enabled and tools_enabled and tool_calls:
+            if tools_enabled and tool_calls:
                 assistant_msg = {
                     'role': 'assistant',
                     'content': content or '',
@@ -505,7 +632,18 @@ class AiChatService:
                     raw_args = raw_args or '{}'
                     if executed_tool_calls >= MAX_TOOL_CALLS_PER_TURN:
                         result = {'ok': False, 'error': 'Batas maksimum pemanggilan tool per giliran tercapai.'}
-                    else:
+                    elif name in media_tool_names:
+                        if not tool_executor:
+                            result = {'ok': False, 'error': 'Tool media tidak tersedia untuk sesi ini.'}
+                        else:
+                            try:
+                                result = tool_executor(name, raw_args)
+                            except Exception as error:
+                                _logger.exception('AI media tool %s failed', name)
+                                result = {'ok': False, 'error': str(error)}
+                            media_tool_called = True
+                        executed_tool_calls += 1
+                    elif web_enabled and name in web_tool_names:
                         result = web_service.execute_tool(
                             name,
                             raw_args,
@@ -513,9 +651,12 @@ class AiChatService:
                             max_chars=config['web_fetch_chars'],
                         )
                         executed_tool_calls += 1
+                        web_tool_called = True
+                    else:
+                        result = {'ok': False, 'error': f'Tool "{name}" tidak tersedia.'}
                     if not isinstance(result, dict):
                         result = {'ok': False, 'error': 'Hasil tool tidak valid.'}
-                    _logger.info('AI web tool %s ok=%s', name, result.get('ok'))
+                    _logger.info('AI tool %s ok=%s', name, result.get('ok'))
                     payload['messages'].append({
                         'role': 'tool',
                         'tool_call_id': call_id,
@@ -546,6 +687,7 @@ class AiChatService:
             'prompt_tokens': total_prompt,
             'completion_tokens': total_completion,
             'total_tokens': total_tokens,
-            'web_used': tool_rounds > 0,
+            'web_used': web_tool_called,
+            'media_used': media_tool_called,
             'tool_rounds': tool_rounds,
         }

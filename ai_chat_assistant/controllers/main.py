@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import base64
 import binascii
+import json
 import logging
 import re
 
@@ -8,7 +9,7 @@ from odoo import fields, http
 from odoo.http import request
 from odoo.http.stream import content_disposition
 
-from odoo.addons.ai_chat_assistant.services import file_service
+from odoo.addons.ai_chat_assistant.services import file_service, media_service
 from odoo.addons.ai_chat_assistant.services.ai_service import (
     AiChatError,
     AiChatService,
@@ -54,7 +55,10 @@ class AiChatController(http.Controller):
         category = file_record.category or file_service.get_category(
             file_record.name, file_record.mimetype
         )
-        is_image = category == 'image' and (file_record.mimetype or '').lower() in VISION_IMAGE_MIMETYPES
+        mimetype = (file_record.mimetype or '').lower()
+        is_image = category == 'image' and mimetype in VISION_IMAGE_MIMETYPES
+        is_video = category == 'video' or mimetype.startswith('video/')
+        is_audio = category == 'audio' or mimetype.startswith('audio/')
         file_id = file_record.id
         return {
             'id': file_id,
@@ -64,8 +68,13 @@ class AiChatController(http.Controller):
             'category': category,
             'direction': file_record.direction or 'upload',
             'is_image': is_image,
+            'is_video': is_video,
+            'is_audio': is_audio,
             'url': f'/ai_chat_assistant/file/{file_id}?download=1',
-            'preview_url': f'/ai_chat_assistant/file/{file_id}' if is_image else '',
+            'preview_url': (
+                f'/ai_chat_assistant/file/{file_id}'
+                if (is_image or is_video or is_audio) else ''
+            ),
             'extracted_info': file_record.extracted_info or '',
         }
 
@@ -134,11 +143,18 @@ class AiChatController(http.Controller):
         if mimetype.startswith('image/') and category != 'image':
             category = 'image'
         is_image = category == 'image' and mimetype in VISION_IMAGE_MIMETYPES
-        limit_mb = config.get('max_image_mb') if is_image else config.get('max_file_mb')
-        limit_mb = limit_mb or (5.0 if is_image else 20.0)
+        if category == 'video':
+            limit_mb = config.get('max_video_mb') or 100.0
+            kind = 'video'
+        elif is_image:
+            limit_mb = config.get('max_image_mb') or 5.0
+            kind = 'gambar'
+        else:
+            limit_mb = config.get('max_file_mb') or 20.0
+            kind = 'file'
         max_bytes = int(limit_mb * 1024 * 1024)
         if len(raw) > max_bytes:
-            kind = 'gambar' if is_image else 'file'
+
             raise AiChatError(
                 f'Ukuran {kind} "{name}" terlalu besar ({len(raw) / (1024 * 1024):.2f} MB). '
                 f'Maksimum {limit_mb:g} MB.'
@@ -307,6 +323,145 @@ class AiChatController(http.Controller):
 
         return generated, '\n'.join(notes)
 
+    def _file_raw(self, file_record):
+        value = file_record.data
+        if not value:
+            return b''
+        if hasattr(value, 'content'):
+            return value.content or b''
+        if isinstance(value, bytes):
+            try:
+                return base64.b64decode(value, validate=True)
+            except (binascii.Error, ValueError):
+                return value
+        return b''
+
+    def _find_media_source(self, upload_payloads, session, category, file_id=None):
+        """Find an uploaded/generated media file belonging to this chat session."""
+        if file_id not in (None, '', False):
+            try:
+                file_id = int(file_id)
+            except (TypeError, ValueError):
+                return None
+            record = request.env['ai.chat.file'].sudo().search([
+                ('id', '=', file_id),
+                ('user_id', '=', request.env.user.id),
+                ('message_id.session_id', '=', session.id),
+            ], limit=1)
+            if record:
+                raw = self._file_raw(record)
+                if raw:
+                    return {
+                        'name': record.name,
+                        'mimetype': record.mimetype or '',
+                        'category': record.category or category,
+                        'raw': raw,
+                    }
+        for payload in reversed(upload_payloads or []):
+            if payload.get('category') == category and payload.get('raw'):
+                return payload
+
+        records = request.env['ai.chat.file'].sudo().search([
+            ('message_id.session_id', '=', session.id),
+            ('user_id', '=', request.env.user.id),
+        ], order='id desc')
+        for record in records:
+            record_category = record.category or file_service.get_category(
+                record.name or '', record.mimetype or ''
+            )
+            if record_category != category:
+                continue
+            raw = self._file_raw(record)
+            if raw:
+                return {
+                    'name': record.name,
+                    'mimetype': record.mimetype or '',
+                    'category': record_category,
+                    'raw': raw,
+                }
+        return None
+
+    def _run_media_tool(self, name, raw_args, upload_payloads, session, generated):
+        """Execute a media tool and append its output to the generated file list."""
+        try:
+            args = json.loads(raw_args or '{}')
+        except (TypeError, ValueError):
+            return {'ok': False, 'error': 'Argumen tool media bukan JSON yang valid.'}
+        if not isinstance(args, dict):
+            return {'ok': False, 'error': 'Argumen tool media harus berupa objek JSON.'}
+
+        try:
+            if name == 'generate_image':
+                prompt = (args.get('prompt') or '').strip()
+                if not prompt:
+                    return {'ok': False, 'error': 'Prompt gambar tidak boleh kosong.'}
+                result = media_service.generate_image(
+                    prompt,
+                    width=args.get('width'),
+                    height=args.get('height'),
+                    filename=args.get('filename'),
+                )
+            elif name in ('edit_image', 'edit_video'):
+                category = 'image' if name == 'edit_image' else 'video'
+                source = self._find_media_source(
+                    upload_payloads, session, category, file_id=args.get('file_id')
+                )
+                if not source:
+                    label = 'gambar' if category == 'image' else 'video'
+                    return {
+                        'ok': False,
+                        'error': f'Tidak ada file {label} yang dapat diedit. Minta pengguna melampirkan {label} terlebih dahulu.',
+                    }
+                operations = args.get('operations') or []
+                if not isinstance(operations, list) or not operations:
+                    return {'ok': False, 'error': 'Daftar operasi media tidak boleh kosong.'}
+                if name == 'edit_image':
+                    result = media_service.edit_image(
+                        source['raw'],
+                        filename=source['name'],
+                        operations=operations,
+                        output_format=args.get('output_format'),
+                        quality=args.get('quality'),
+                    )
+                else:
+                    result = media_service.edit_video(
+                        source['raw'],
+                        filename=source['name'],
+                        operations=operations,
+                        output_format=args.get('output_format'),
+                        quality=args.get('quality'),
+                        mimetype=source.get('mimetype') or '',
+                    )
+            else:
+                return {'ok': False, 'error': f'Tool media "{name}" tidak dikenal.'}
+        except Exception as exc:  # noqa: BLE001
+            _logger.warning('Media tool %s failed: %s', name, exc)
+            return {'ok': False, 'error': str(exc) or 'Pemrosesan media gagal.'}
+
+        raw = result.get('data') or b''
+        if not raw:
+            return {'ok': False, 'error': 'Tool media tidak menghasilkan file.'}
+        item = {
+            'name': result.get('name') or 'media',
+            'mimetype': result.get('mimetype') or 'application/octet-stream',
+            'category': result.get('category') or 'other',
+            'raw': raw,
+            'extraction': {
+                'text': '',
+                'info': result.get('info') or '',
+            },
+        }
+        generated.append(item)
+        return {
+            'ok': True,
+            'filename': item['name'],
+            'mimetype': item['mimetype'],
+            'category': item['category'],
+            'size': len(raw),
+            'info': item['extraction']['info'],
+            'message': f'File "{item["name"]}" berhasil dibuat dan otomatis dilampirkan ke jawaban.',
+        }
+
     def _maybe_autotitle(self, session, content, upload_payloads=None):
         if session.name and session.name != 'New Chat':
             return
@@ -335,15 +490,41 @@ class AiChatController(http.Controller):
         else:
             raw = b''
         mimetype = file_record.mimetype or 'application/octet-stream'
+        lowered = mimetype.lower()
         category = file_record.category or 'other'
-        is_raster_image = category == 'image' and mimetype.lower() in VISION_IMAGE_MIMETYPES
-        inline = bool(is_raster_image and str(download or '').lower() not in ('1', 'true', 'yes'))
+        is_media = (
+            category in ('image', 'video', 'audio')
+            or lowered.startswith(('video/', 'audio/'))
+        )
+        inline = bool(is_media and str(download or '').lower() not in ('1', 'true', 'yes'))
         headers = [
             ('Content-Type', mimetype),
             ('Content-Disposition', content_disposition(file_record.name or 'file', 'inline' if inline else 'attachment')),
             ('X-Content-Type-Options', 'nosniff'),
             ('Cache-Control', 'private, max-age=3600'),
+            ('Accept-Ranges', 'bytes'),
         ]
+        range_header = request.httprequest.headers.get('Range') or ''
+        match = re.match(r'bytes=(\d*)-(\d*)$', range_header.strip())
+        if inline and match:
+            total = len(raw)
+            start_text, end_text = match.groups()
+            if start_text:
+                start = int(start_text)
+                end = int(end_text) if end_text else total - 1
+            else:
+                suffix = int(end_text or 0)
+                start = max(0, total - suffix)
+                end = total - 1
+            end = min(end, total - 1)
+            if start <= end and start < total:
+                chunk = raw[start:end + 1]
+                headers.extend([
+                    ('Content-Range', f'bytes {start}-{end}/{total}'),
+                    ('Content-Length', str(len(chunk))),
+                ])
+                return request.make_response(chunk, headers=headers, status=206)
+        headers.append(('Content-Length', str(len(raw))))
         return request.make_response(raw, headers=headers)
 
     # ------------------------------------------------------------------
@@ -355,6 +536,7 @@ class AiChatController(http.Controller):
         return {
             'max_file_mb': config.get('max_file_mb') or 20.0,
             'max_image_mb': config.get('max_image_mb') or 5.0,
+            'max_video_mb': config.get('max_video_mb') or 100.0,
             'max_files': config.get('max_files') or 8,
         }
 
@@ -433,6 +615,12 @@ class AiChatController(http.Controller):
                 })
 
             generated_items, tool_context = self._plan_file_tools(content, upload_payloads, session)
+            media_generated = []
+
+            def media_executor(tool_name, raw_tool_args):
+                return self._run_media_tool(
+                    tool_name, raw_tool_args, upload_payloads, session, media_generated
+                )
 
             self._maybe_autotitle(session, content, upload_payloads)
             session.sudo().write({'last_activity': fields.Datetime.now()})
@@ -450,14 +638,18 @@ class AiChatController(http.Controller):
             result = None
             error = None
             try:
-                result = service.chat_completion(session, extra_context=tool_context)
+                result = service.chat_completion(
+                    session,
+                    extra_context=tool_context,
+                    tool_executor=media_executor,
+                )
             except AiChatError as exc:
                 error = exc.message
             except Exception as exc:  # noqa: BLE001
                 _logger.exception('Unexpected AI chat error: %s', exc)
                 error = f'Terjadi kesalahan internal saat menghubungi AI: {exc}'
 
-            generated_to_save = list(generated_items)
+            generated_to_save = list(generated_items) + list(media_generated)
             assistant_content = ''
             if result is not None:
                 parsed = file_service.parse_and_build_artifacts(result.get('content') or '')

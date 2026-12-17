@@ -52,6 +52,12 @@ class ResConfigSettings(models.TransientModel):
         config_parameter='ai_chat_assistant.max_file_mb',
         default=20.0,
     )
+    ai_chat_max_video_mb = fields.Float(
+        string='Max Video Size (MB)',
+        config_parameter='ai_chat_assistant.max_video_mb',
+        default=100.0,
+        help='Maximum size of a video uploaded for editing.',
+    )
     ai_chat_max_files = fields.Integer(
         string='Max Files per Message',
         config_parameter='ai_chat_assistant.max_files',
